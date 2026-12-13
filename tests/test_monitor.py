@@ -286,13 +286,15 @@ class MonitorTest(unittest.TestCase):
 
     def test_new_listing_alerts_once(self):
         self.established("alpha")
-        WORLD.listings["alpha"] = [item(7, title="Bandai Union Arena Chainsaw Man Pochita UA22BT/CSM-1-067 R* Foil")]
+        WORLD.listings["alpha"] = [item(
+            7, title="PSA 10 Bandai Union Arena Chainsaw Man Pochita UA22BT/CSM-1-067 R* Foil", condition="Graded",
+        )]
         self.run_monitor(event="workflow_dispatch")
         self.run_monitor(event="workflow_dispatch")
         self.assertEqual(len(WORLD.sent), 1)
         card = WORLD.sent[0]
         self.assertEqual(card["_method"], "sendPhoto")
-        self.assertEqual(card["caption"], "<b>Pochita</b>\n\u2605  \u00b7  Raw\n<b>$150</b>")
+        self.assertEqual(card["caption"], "<b>Pochita</b>\n\u2605  \u00B7  PSA 10\n<b>$150</b>")
         self.assertEqual(card["photo"], "https://i.ebayimg.com/images/g/pic7/s-l800.jpg")
         button = card["reply_markup"]["inline_keyboard"][0][0]
         self.assertEqual(button["text"], "View on eBay")
@@ -307,7 +309,7 @@ class MonitorTest(unittest.TestCase):
         self.run_monitor(event="workflow_dispatch")
         self.assertEqual(WORLD.sent[0]["photo"], "https://i.ebayimg.com/thumbs/images/g/pic7/s-l225.jpg")
         WORLD.sent.clear()
-        WORLD.listings["alpha"].insert(0, item(9, title="Union Arena Bleach Rukia Kuchiki 2 Star"))
+        WORLD.listings["alpha"].insert(0, item(9, title="Union Arena Bleach Rukia Kuchiki 3 Star"))
         WORLD.unfetchable_photos = ("pic9",)                   # no photo works at all
         self.run_monitor(event="workflow_dispatch")
         self.assertEqual(len(WORLD.sent), 1)
@@ -321,11 +323,11 @@ class MonitorTest(unittest.TestCase):
         self.established("alpha")
         WORLD.listings["alpha"] = [
             item(3, title="Union Arena Bleach Ichigo Kurosaki SR\u2605\u2605\u2605"),
-            item(2, title="Union Arena Bleach Rukia Kuchiki 2 Star"),
+            item(2, title="Union Arena Bleach Rukia Kuchiki 2 Star", condition="Graded"),
         ]
         self.run_monitor(event="workflow_dispatch")
         three, two = WORLD.sent
-        self.assertEqual(three["caption"], green * 8 + "\n<b>Ichigo Kurosaki</b>\n\u2605\u2605\u2605  \u00b7  Raw\n<b>$150</b>")
+        self.assertEqual(three["caption"], green * 8 + "\n<b>Ichigo Kurosaki</b>\n\u2605\u2605\u2605  \u00B7  Raw\n<b>$150</b>")
         self.assertEqual(three["reply_markup"]["inline_keyboard"][0][0]["style"], "success")
         self.assertNotIn(green, two["caption"])
         self.assertNotIn("style", two["reply_markup"]["inline_keyboard"][0][0])
@@ -341,34 +343,94 @@ class MonitorTest(unittest.TestCase):
             "text": "View on eBay", "url": WORLD.sent[0]["reply_markup"]["inline_keyboard"][0][0]["url"],
         })
 
+    def test_raw_cards_under_three_stars_are_not_alerted(self):
+        self.established("alpha")
+        WORLD.listings["alpha"] = [
+            item(1, title="Union Arena Demon Slayer Nezuko Kamado SR 2 Star Parallel Japanese Holo TCG Mint"),
+            item(2, title="Union Arena My Hero Academia Tsuyu Asui MHA-2-051 SR\u2605 English NM"),
+            item(3, title="Union Arena Uma Musume Vodka SR Star 2 Parallel Card"),
+            item(4, title="Union Arena Blue Lock Yoichi Isagi 2 Star PSA 10?"),        # a hope, not a grade
+            item(5, title="Union Arena Card Izuku Midoriya SR 3 Star Parallel MHA-1-060 UA10BT Japanese NM"),
+            item(6, title="Union Arena Kurosaki Ichigo SR Parallel BLEACH 265089"),     # stars not stated
+        ]
+        self.run_monitor(event="workflow_dispatch")
+        self.assertEqual(self.linked(), ["5", "6"])
+        self.assertEqual(
+            self.seen(), {f"v1|{n}|0" for n in (1, 2, 3, 4, 5, 6)}, "hidden cards must not be looked at again",
+        )
+
+    def test_graded_cards_are_alerted_at_any_rarity(self):
+        self.established("alpha")
+        WORLD.listings["alpha"] = [
+            item(7, title="PSA 10 Union Arena Shoto Todoroki Parallel-2 Star Trading Card", condition="Graded"),
+            item(8, title="Union Arena Rimuru 2 Star SR Parallel Trading Card", condition="Graded"),
+            # A slab whose seller left eBay's condition on "Ungraded".
+            item(9, title="PSA10 Union Arena EX04BT/J-3-057 Mei Mei 1 Star", condition="Ungraded"),
+        ]
+        self.run_monitor(event="workflow_dispatch")
+        self.assertEqual(self.linked(), ["7", "8", "9"])
+        self.assertEqual(
+            [m["caption"].split("\n")[1] for m in WORLD.sent],
+            ["\u2605\u2605  \u00B7  PSA 10", "\u2605\u2605  \u00B7  Graded", "\u2605  \u00B7  PSA 10"],
+        )
+
     def test_titles_are_read_into_name_rarity_and_grade(self):
         cases = [
             ("Bandai Union Arena Chainsaw Man Pochita UA22BT/CSM-1-067 R* Foil Trigger 500", "Ungraded",
-             "Pochita", "\u2605  \u00b7  Raw"),
+             "Pochita", "\u2605  \u00B7  Raw"),
             ("Union Arena Bleach Thousand-Year Blood War Ichigo Kurosaki UA01BT/BLC-1-100 SR\u2605\u2605\u2605 3 Star NM",
-             "Ungraded", "Ichigo Kurosaki", "\u2605\u2605\u2605  \u00b7  Raw"),
+             "Ungraded", "Ichigo Kurosaki", "\u2605\u2605\u2605  \u00B7  Raw"),
             ("2024 Bandai Union Arena Hunter x Hunter Killua Zoldyck SR*** UA03BT/HTR-1-035 PSA 10 GEM MINT",
-             "Graded", "Killua Zoldyck", "\u2605\u2605\u2605  \u00b7  PSA 10"),
+             "Graded", "Killua Zoldyck", "\u2605\u2605\u2605  \u00B7  PSA 10"),
             ("PSA 10 Gojo Satoru SR\u2605\u2605 UA02BT/JJK-1-051 Union Arena Jujutsu Kaisen 2 Star Alt Art Japanese",
-             "Graded", "Gojo Satoru", "\u2605\u2605  \u00b7  PSA 10"),
+             "Graded", "Gojo Satoru", "\u2605\u2605  \u00B7  PSA 10"),
             ("UNION ARENA SOLO LEVELING CHA HAE-IN 2 STAR UA28BT/SLL-1-045 JAPANESE", "Ungraded",
-             "Cha Hae-In", "\u2605\u2605  \u00b7  Raw"),
+             "Cha Hae-In", "\u2605\u2605  \u00B7  Raw"),
             ("Kaiju No. 8 Union Arena Kafka Hibino Two Star UA20BT/KJ8-1-001 BGS 9.5", "Graded",
-             "Kafka Hibino", "\u2605\u2605  \u00b7  BGS 9.5"),
+             "Kafka Hibino", "\u2605\u2605  \u00B7  BGS 9.5"),
             # A hopeful "PSA 10?" on an ungraded card is not a grade.
             ("Union Arena Code Geass C.C. 3 Star UA01BT/CGH-1-071 SR*** PSA 10?", "Ungraded",
-             "C.C.", "\u2605\u2605\u2605  \u00b7  Raw"),
+             "C.C.", "\u2605\u2605\u2605  \u00B7  Raw"),
             ("***RARE*** Union Arena Blue Lock Yoichi Isagi 3 Star PSA 10 Contender!!", "Ungraded",
-             "Yoichi Isagi", "\u2605\u2605\u2605  \u00b7  Raw"),
+             "Yoichi Isagi", "\u2605\u2605\u2605  \u00B7  Raw"),
             # The series name is kept when it is all there is.
             ("Union Arena Chainsaw Man SR*** UA22BT/CSM-1-100", "Ungraded",
-             "Chainsaw Man", "\u2605\u2605\u2605  \u00b7  Raw"),
+             "Chainsaw Man", "\u2605\u2605\u2605  \u00B7  Raw"),
             # No star rarity in the title: nothing is invented.
             ("Union Arena OBC Winner Promo Yuji Itadori UAPR/JJK-1-010", "Ungraded",
              "OBC Winner Promo Yuji Itadori", "Raw"),
             ("Union Arena Bleach Toshiro Hitsugaya SR\u2605\u2605 PSA Graded 10 POP 3", "Graded",
-             "Toshiro Hitsugaya", "\u2605\u2605  \u00b7  PSA 10"),
+             "Toshiro Hitsugaya", "\u2605\u2605  \u00B7  PSA 10"),
             ("Union Arena Bleach Rukia Kuchiki slab", "Graded", "Rukia Kuchiki", "Graded"),
+            # Titles as sellers really wrote them.
+            ("Union Arena Japanese D.Gray-man Lavi SR Super Parallel Star 3 UA58BT/DGM-1-027", "Ungraded",
+             "Lavi", "\u2605\u2605\u2605  \u00B7  Raw"),
+            ("Union Arena Uma Musume Air Groove R Parallel Star 2 Card Used", "Ungraded",
+             "Air Groove", "\u2605\u2605  \u00B7  Raw"),
+            ("Union Arena Jobless Reincarnation Silhouette SR Parallel Star 3 Sign 372627", "Ungraded",
+             "Silhouette Sign", "\u2605\u2605\u2605  \u00B7  Raw"),
+            ("PSA10 Kirito Sword Art Online SAO Union Arena 049 2 Star Signature Japanese", "Graded",
+             "Kirito Signature", "\u2605\u2605  \u00B7  PSA 10"),
+            ("PSA 10 Union Arena EX04BT/J-3-057 Mei Mei 1 Star Trading Card", "Graded",
+             "Mei Mei", "\u2605  \u00B7  PSA 10"),
+            ("Union Arena SAO Sinon JP UA15BT/SAO-1-091 SR++ Foil Autographed US Seller", "Ungraded",
+             "Sinon Autographed", "\u2605\u2605  \u00B7  Raw"),
+            ("Union Arena Kaiju No. 8 JP (UA28BT/KJ8-1-055) SR++ 2 Star Foil - US Seller", "Ungraded",
+             "Kaiju No. 8", "\u2605\u2605  \u00B7  Raw"),
+            ("Bandai Union Arena Bleach TYBW Riruka Action Point FOIL EN UEX08BT/BLC-4-AP04", "Ungraded",
+             "Riruka Action Point", "Raw"),
+            ("Union Arena BLEACH Byakuya Kuchiki SR 2 Star Parallel BLC-2-030 Collectible 13+", "Ungraded",
+             "Byakuya Kuchiki", "\u2605\u2605  \u00B7  Raw"),
+            ("Katsuki Bakugo UAPR/MHA-1-085 OBC-UPPER RANKS PRIZE Union Arena JP PSA 10", "Graded",
+             "Katsuki Bakugo OBC-Upper Ranks Prize", "PSA 10"),
+            # A stated grade counts even when eBay's flag says ungraded; a hoped-for one does not.
+            ("Union Arena Bleach Rukia Kuchiki 2 Star PSA 10", "Ungraded",
+             "Rukia Kuchiki", "\u2605\u2605  \u00B7  PSA 10"),
+            ("Union Arena Bleach Rukia Kuchiki 2 Star Potential PSA 10", "Ungraded",
+             "Rukia Kuchiki", "\u2605\u2605  \u00B7  Raw"),
+            # A name that happens to be a grading company's is not a grade.
+            ("Union Arena Blue Lock Ace Striker 3 Star", "Ungraded",
+             "Ace Striker", "\u2605\u2605\u2605  \u00B7  Raw"),
         ]
         for title, condition, name, detail in cases:
             with self.subTest(title=title):
@@ -575,6 +637,31 @@ class MonitorTest(unittest.TestCase):
         WORLD.listings["alpha"].insert(0, item(4, title="Another Booster Box", categories=sealed_box))
         self.run_monitor(event="workflow_dispatch")
         self.assertEqual(self.linked(), ["4"])
+
+    def test_sealed_product_filed_under_another_category_is_skipped(self):
+        single = [{"categoryId": "183454", "categoryName": "CCG Individual Cards"}]
+        self.established("alpha")
+        WORLD.listings["alpha"] = [
+            item(1, title="Union Arena BLEACH Thousand-Year Blood War Advanced Deck UA01DC 4 Boxes Sealed",
+                 categories=[{"categoryId": "1", "categoryName": "Other Animation Merchandise"}]),
+            item(2, title="Union Arena Tokyo Ghoul 1st edition Kagurabachi Bleach Solo",
+                 categories=[{"categoryId": "2", "categoryName": "TCG OVP Displays"}]),
+            item(3, title="Union Arena Bleach Vol.2 Booster Box Japanese", categories=single),
+            item(4, title="Union Arena Bleach Ichigo Kurosaki 3 Star", categories=single),
+        ]
+        self.run_monitor(event="workflow_dispatch")
+        self.assertEqual(self.linked(), ["4"])
+
+    def test_a_single_card_that_mentions_a_booster_box_is_not_mistaken_for_sealed_product(self):
+        single = [{"categoryId": "183454", "categoryName": "CCG Individual Cards"}]
+        self.established("alpha")
+        WORLD.listings["alpha"] = [
+            item(1, title="PSA 10 Union Arena Bleach Ichigo Kurosaki Booster Box Promo", condition="Graded",
+                 categories=single),
+            item(2, title="Union Arena Bleach Rukia Kuchiki Booster Box Topper Promo", categories=single),
+        ]
+        self.run_monitor(event="workflow_dispatch")
+        self.assertEqual(self.linked(), ["1", "2"])
 
     def test_backup_schedule_warns_when_the_main_trigger_goes_quiet(self):
         self.established("alpha")

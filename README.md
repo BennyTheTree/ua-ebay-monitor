@@ -35,8 +35,14 @@ If the file has a typo, the monitor says so in Telegram and keeps using the
 last version that worked.
 
 Sealed product (booster boxes, cases, packs, decks) is skipped in every
-search. The monitor goes by the eBay category the seller chose, so a box that
-a seller filed as a single card can still come through.
+search. The monitor goes by the eBay category the seller chose, and by the
+words "sealed" or "booster box" in the title of an ungraded listing.
+
+Raw (ungraded) cards are only alerted when they are three-star. Graded cards
+are alerted at any rarity. A card counts as graded when eBay marks it graded
+or its title states a grade such as PSA 10. A raw listing whose title doesn't
+state its stars still comes through, because it can't be ruled out. To change
+the cut-off, edit `RAW_MIN_STARS` at the top of `monitor.py`.
 
 ## How often each search is checked
 
@@ -105,6 +111,7 @@ without alerting, then carry on from there.
 Settings → Secrets and variables → Actions.
 
 cron-job.org uses a GitHub access token to send its ping. When that token
-expires the pings stop. A slower backup schedule built into the workflow keeps
-checks going and the monitor sends a warning, but regenerate the token and
-paste it into the cron-job.org job to get back to full speed.
+expires the pings stop and so, in practice, does the monitor: the workflow has
+a backup schedule, but GitHub only starts it about twice a day. On its next
+backup run the monitor warns in Telegram that the pings have stopped.
+Regenerate the token and paste it into the cron-job.org job to fix it.

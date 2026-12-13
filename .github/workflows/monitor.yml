@@ -5,8 +5,9 @@ on:
   repository_dispatch:
     types: [run-monitor]
   # Backup trigger: if cron-job.org stops reaching GitHub (for example its
-  # access token expires), GitHub's own slower scheduler keeps checks going
-  # and the monitor sends a warning.
+  # access token expires), this lets the monitor notice and send a warning.
+  # GitHub starts scheduled runs far less often than asked (about twice a day
+  # here), so it is not a substitute for the main trigger.
   schedule:
     - cron: "7,22,37,52 * * * *"
   # The "Run workflow" button: checks every search straight away.

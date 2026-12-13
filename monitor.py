@@ -43,9 +43,16 @@ MARKETPLACE = "EBAY_US"
 INCLUDE_AUCTIONS = False
 
 # Sealed product (booster boxes, cases, packs, decks) is skipped: any listing
-# the seller filed under one of eBay's "Sealed" categories is ignored. A search
-# can opt back in with "sealed": true.
+# filed under one of eBay's sealed-product categories, or with "sealed" or
+# "booster box" in its title, is ignored. A search can opt back in with
+# "sealed": true.
 SKIP_SEALED_PRODUCTS = True
+
+# Raw (ungraded) cards are only alerted when they have at least this many
+# stars, so raw one- and two-star cards are ignored. Graded cards are alerted
+# at any rarity. A raw listing whose title doesn't state its stars is still
+# alerted, because it can't be ruled out. 0 alerts on every raw card.
+RAW_MIN_STARS = 3
 
 # Three-star cards stand out: a green bar across the top of the alert and a
 # green button. (Telegram does not let a bot colour the message bubble itself.)
@@ -241,10 +248,17 @@ def category(item):
     return names[0] if names and names[0] else "unknown category"
 
 
+SEALED_TITLE = re.compile(
+    r"\bsealed\b|\bbooster\s+box(?:es)?\b(?!\s+(?:topper|promo|bonus|purchase|exclusive))", re.IGNORECASE,
+)
+
+
 def is_sealed_product(item):
-    return any(
-        "sealed" in str(c.get("categoryName") or "").lower() for c in item.get("categories") or []
-    )
+    """Filed under a sealed-product category, or a title that says so on an ungraded listing."""
+    categories = " ".join(str(c.get("categoryName") or "") for c in item.get("categories") or []).lower()
+    if "sealed" in categories or "display" in categories:
+        return True
+    return grade(item) == "Raw" and bool(SEALED_TITLE.search(str(item.get("title") or "")))
 
 
 # ------------------------------------------------------- reading a listing
@@ -253,19 +267,26 @@ def is_sealed_product(item):
 # worked out from it. When something can't be worked out it is left off the
 # alert rather than guessed.
 
-GRADERS = "PSA|BGS|CGC|SGC|TAG|ARS|ACE|AGS|BVG|HGA|GMA"
+MAJOR_GRADERS = "PSA|BGS|CGC|SGC"
+GRADERS = MAJOR_GRADERS + "|TAG|ARS|ACE|AGS|BVG|HGA|GMA"
+# A grade the card actually has: "PSA 10", "PSA10", "BGS 9.5", "PSA GEM MT 10".
+# A grade the seller is only hoping for ("PSA 10?", "potential PSA 10",
+# "PSA 10 candidate") does not count.
 GRADE = re.compile(
-    rf"\b({GRADERS})\b[\s:#-]*(?:GEM[\s-]*(?:MINT|MT)[\s-]*|PRISTINE[\s-]*|MINT[\s-]*|GRADED[\s-]*)?"
+    r"(?<!potential\s)(?<!possible\s)(?<!future\s)(?<!likely\s)(?<!for\s)(?<!not\s)"
+    rf"\b({GRADERS})(?![A-Za-z])[\s:#-]*(?:GEM[\s-]*(?:MINT|MT)[\s-]*|PRISTINE[\s-]*|MINT[\s-]*|GRADED[\s-]*)?"
     r"(10|[1-9](?:\.5)?)(?![\d.])"
-    r"(?!\s*(?:\?|candidate|contender|potential|ready|worthy|quality|possible|chance|hopeful))",
+    r"(?!\s*(?:GEM[\s-]*(?:MINT|MT)\s*)?"
+    r"(?:\?|candidate|contender|potential|ready|worthy|quality|possible|chance|hopeful|centering))",
     re.IGNORECASE,
 )
 STAR_WORDS = {"one": 1, "single": 1, "1": 1, "two": 2, "double": 2, "2": 2, "three": 3, "triple": 3, "3": 3}
 RARITY_CODES = "SR|UR|SEC|SP|AP|PR|R|U|C"
 CARD_NUMBER = re.compile(
-    r"\b(?:[A-Z]{2}\d{2}[A-Z]{2}|UAPR|[A-Z]{2}PR)\s?[/-]\s?[A-Z0-9]{2,4}-\d-\d{2,3}[A-Z]?\b"   # UA22BT/CSM-1-067
-    r"|\b[A-Z]{2}\d{2}(?:BT|ST|EX|PR|NC)\b"                                                    # UA22BT
-    r"|\b[A-Z]{2,4}-\d-\d{2,3}[A-Z]?\b",                                                       # CSM-1-067
+    # UA22BT/CSM-1-067, EX04BT/J-3-057, UEX08BT/BLC-4-AP04, UAPR/MHA-1-085
+    r"\b(?:[A-Z]{2,3}\d{2}[A-Z]{2}|UAPR|[A-Z]{2}PR)\s?[/-]\s?[A-Z0-9]{1,4}-\d-[A-Z]{0,2}\d{2,3}[A-Z]?\b"
+    r"|\b[A-Z]{2,3}\d{2}(?:BT|ST|EX|PR|NC|DC)\b"                  # UA22BT, UEX08BT, UA01DC
+    r"|\b[A-Z0-9]{1,4}-\d-[A-Z]{0,2}\d{2,3}[A-Z]?\b",             # CSM-1-067, J-3-057, BLC-4-AP04
     re.IGNORECASE,
 )
 # Series whose name is not normally part of a card's name. Longest first.
@@ -286,6 +307,9 @@ SERIES = sorted([
     "100 Girlfriends", "To Love-Ru Darkness", "To Love Ru Darkness", "To Love-Ru", "To Love Ru",
     "Puella Magi Madoka Magica", "Madoka Magica", "Sakamoto Days", "Re:Zero", "Re Zero",
     "Beyond Journey's End", "Mobile Suit Gundam", "Macross Frontier", "Trigun Stampede",
+    "Neon Genesis Evangelion", "Rebuild of Evangelion", "Evangelion", "D.Gray-man", "Uma Musume Pretty Derby",
+    "Uma Musume", "Umamusume", "Jobless Reincarnation", "Mushoku Tensei", "The Eminence in Shadow",
+    "Eminence in Shadow", "Kagurabachi", "Tokyo Ghoul",
 ], key=len, reverse=True)
 SERIES_PATTERN = re.compile(
     "|".join(rf"(?<![\w'])" + re.escape(name).replace(r"\ ", r"[\s:-]+") + r"(?![\w'])" for name in SERIES),
@@ -296,7 +320,7 @@ NOISE_PHRASES = re.compile(
     r"full\s+art|super\s+rare|secret\s+rare|gem\s+(?:mint|mt)|free\s+shipping|fast\s+shipping|in\s+hand|"
     r"ships?\s+(?:today|fast|now)|us(?:a)?\s+seller|box\s+fresh|pop\s*\d+|vol(?:ume)?\.?\s*\d+|"
     r"booster\s+pack|starter\s+deck|extra\s+booster|new\s+card\s+selection|bandai\s+namco|"
-    r"nm\s*/\s*m|m\s*/\s*nm|nm-mt)\b",
+    r"nm\s*/\s*m|m\s*/\s*nm|nm-mt|trading\s+cards?|super\s+parallel)\b",
     re.IGNORECASE,
 )
 NOISE_WORDS = {
@@ -305,8 +329,11 @@ NOISE_WORDS = {
     "graded", "slab", "pop", "sr", "r", "u", "c", "ur", "sp", "sec", "ap", "pr", "star", "stars",
     "trigger", "vol", "volume", "official", "authentic", "aa", "cert", "pristine", "carddass", "namco",
     "candidate", "contender", "potential", "ready", "worthy", "quality", "possible", "hopeful",
+    "used", "collectible", "13+",
 }
-ACRONYMS = {"OBC", "SAO", "MHA", "JJK", "AOT", "HXH", "TYBW", "II", "III", "IV", "DX", "EX", "GT"}
+ACRONYMS = {
+    "OBC", "SAO", "MHA", "JJK", "AOT", "HXH", "TYBW", "II", "III", "IV", "DX", "EX", "GT", "AP", "BCGF", "EVA",
+}
 SMALL_WORDS = {"of", "the", "no", "x", "and", "de", "von", "van", "to", "a", "an", "in", "on", "from", "with", "for"}
 
 
@@ -316,6 +343,9 @@ def stars(title):
     found = re.search(r"\b(one|two|three|single|double|triple|[123])[\s-]*stars?\b", text, re.IGNORECASE)
     if found:
         return STAR_WORDS[found.group(1).lower()]
+    found = re.search(r"\bstars?[\s-]*([123])(?![\w.])", text, re.IGNORECASE)      # "Parallel Star 3"
+    if found:
+        return int(found.group(1))
     found = re.search(r"(?<![\d.])([123])\s?[\u2605*](?![\u2605*\w])", text)
     if found:
         return int(found.group(1))
@@ -323,19 +353,24 @@ def stars(title):
     if groups:
         return min(max(len(group) for group in groups), 3)
     found = re.search(rf"\b(?:{RARITY_CODES})\s?(\*{{1,3}})(?![*\w])", text)
+    if not found:
+        found = re.search(r"(?<![A-Za-z])(?:SR|UR|R|U|C)(\+{1,3})(?![+\w])", text)   # "SR++"
     return len(found.group(1)) if found else None
 
 
 def grade(item):
-    """'PSA 10', 'Graded' or 'Raw'. eBay's own graded/ungraded flag wins over the title."""
-    condition = str(item.get("condition") or "").lower()
+    """'PSA 10' when the title states a grade, 'Graded' when only eBay says so, otherwise 'Raw'."""
     found = GRADE.search(str(item.get("title") or ""))
-    slab = f"{found.group(1).upper()} {found.group(2)}" if found else None
-    if condition == "graded" or str(item.get("conditionId")) == "2750":
-        return slab or "Graded"
-    if condition == "ungraded" or str(item.get("conditionId")) == "4000":
-        return "Raw"
-    return slab or "Raw"
+    if found:
+        return f"{found.group(1).upper()} {found.group(2)}"
+    flagged = str(item.get("condition") or "").lower() == "graded" or str(item.get("conditionId")) == "2750"
+    return "Graded" if flagged else "Raw"
+
+
+def is_low_rarity_raw(item):
+    """A raw card whose title states fewer stars than RAW_MIN_STARS."""
+    count = stars(str(item.get("title") or ""))
+    return count is not None and count < RAW_MIN_STARS and grade(item) == "Raw"
 
 
 def price(item):
@@ -359,11 +394,14 @@ def card_name(title):
     text = re.sub("[\u2606\u2B50\u2730\u272A\u2605\U0001F31F]\uFE0F?", "\u2605", title)
     # Grades, including hopeful ones like "PSA 10?", then rarity and card numbers.
     text = re.sub(
-        rf"\b(?:{GRADERS})\b[\s:#-]*(?:(?:GEM|MINT|MT|PRISTINE|GRADED)[\s-]*)*(?:\d{{1,2}}(?:\.5)?\+?)?\s*\??",
+        rf"\b(?:{GRADERS})(?![A-Za-z])[\s:#-]*(?:(?:GEM|MINT|MT|PRISTINE|GRADED)[\s-]*)*\d{{1,2}}(?:\.5)?\+?\s*\??",
         " ", text, flags=re.IGNORECASE,
     )
+    text = re.sub(rf"\b(?:{MAJOR_GRADERS})\b", " ", text, flags=re.IGNORECASE)
     text = CARD_NUMBER.sub(" ", text)
     text = re.sub(r"\b(?:one|two|three|single|double|triple|[123])[\s-]*stars?\b", " ", text, flags=re.IGNORECASE)
+    text = re.sub(r"\bstars?[\s-]*[123](?![\w.])", " ", text, flags=re.IGNORECASE)
+    text = re.sub(r"(?<![A-Za-z])(?:SR|UR|R|U|C)\+{1,3}(?![+\w])", " ", text)
     text = re.sub(r"(?<![\d.])[123]\s?[\u2605*]+", " ", text)
     text = re.sub(rf"\b(?:{RARITY_CODES})\s?[\u2605*]+", " ", text)
     text = re.sub("[\u2605*]+", " ", text)
@@ -384,8 +422,9 @@ def card_name(title):
                 continue
             if word.upper() in ACRONYMS:
                 word = word.upper()
-            elif re.fullmatch(r"[A-Z][A-Z'.-]+", word) and (shouting or len(word) > 3) and "." not in word:
-                word = word.title()                      # ICHIGO -> Ichigo, HAE-IN -> Hae-In
+            elif re.fullmatch(r"[A-Z][A-Z'-]+", word) and (shouting or len(word) > 3):
+                # ICHIGO -> Ichigo, HAE-IN -> Hae-In, OBC-UPPER -> OBC-Upper
+                word = "-".join(part if part in ACRONYMS else part.title() for part in word.split("-"))
             elif word.islower() and word not in SMALL_WORDS:
                 word = word.capitalize()
             words.append(word)
@@ -800,6 +839,11 @@ def run(state, seen, first_run, now):
                     print(f"  skipped sealed product: {category(item)} | {str(item.get('title'))[:70]}")
                 seen.add(item["itemId"])
                 new_items.remove(item)
+        for item in [item for item in new_items if is_low_rarity_raw(item)]:
+            if sig in seeded:
+                print(f"  skipped raw card under {RAW_MIN_STARS} stars: {str(item.get('title'))[:80]}")
+            seen.add(item["itemId"])
+            new_items.remove(item)
         if sig not in seeded:
             # A search being watched for the first time: note what is already
             # listed without alerting, so only listings from now on are sent.
