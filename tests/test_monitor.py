@@ -431,11 +431,25 @@ class MonitorTest(unittest.TestCase):
             # A name that happens to be a grading company's is not a grade.
             ("Union Arena Blue Lock Ace Striker 3 Star", "Ungraded",
              "Ace Striker", "\u2605\u2605\u2605  \u00B7  Raw"),
+            # "Star" with no number is one star; "Parallel 2" is two.
+            ("Union Arena Bleach Vol.3 Askin Nakk Le Vaar UEX08BT/BLC-4-003 R Star Parallel NM", "Ungraded",
+             "Askin Nakk Le Vaar", "\u2605  \u00B7  Raw"),
+            ("Bandai Union Arena My Hero Academia Mirko SR STAR Foil UE25BT/MHA-2-077", "Ungraded",
+             "Mirko", "\u2605  \u00B7  Raw"),
+            ("Union Arena Byrack UA32BT/SNF-1-020 Star Parallel JP", "Ungraded",
+             "Byrack", "\u2605  \u00B7  Raw"),
+            ("Union Arena Card BLEACH Vol.2 Rukia Kuchiki SR Parallel 2 Japanese", "Ungraded",
+             "Rukia Kuchiki", "\u2605\u2605  \u00B7  Raw"),
+            ("Union Arena Lavi SR Super Parallel 3 UA58BT/DGM-1-027", "Ungraded",
+             "Lavi", "\u2605\u2605\u2605  \u00B7  Raw"),
         ]
         for title, condition, name, detail in cases:
             with self.subTest(title=title):
                 card = monitor.describe(item(1, title=title, condition=condition))
                 self.assertEqual((card["name"], card["detail"]), (name, detail))
+        # The word "Star" in a name is not a rarity.
+        self.assertIsNone(monitor.stars("Union Arena Uma Musume Star Blossom UA59BT/UPD-1-070 Japanese"))
+        self.assertIsNone(monitor.stars("Union Arena Bleach Coyote Starrk SR Parallel BLC-2-041"))
         self.assertEqual(monitor.price(item(1, price="1250.00")), "$1,250")
         self.assertEqual(monitor.price(item(1, price="64.50")), "$64.50")
 

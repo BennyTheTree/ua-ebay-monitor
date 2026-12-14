@@ -334,6 +334,10 @@ NOISE_WORDS = {
 ACRONYMS = {
     "OBC", "SAO", "MHA", "JJK", "AOT", "HXH", "TYBW", "II", "III", "IV", "DX", "EX", "GT", "AP", "BCGF", "EVA",
 }
+# Rarity written without star symbols: "SR Parallel 2" is two stars, and "R Star"
+# or "Star Parallel" with no number is one.
+PARALLEL_NUMBER = re.compile(r"\b(?:SR|UR|R|U|C)\s+(?:super\s+)?parallel\s+([123])(?![\w.])", re.IGNORECASE)
+BARE_STAR = re.compile(r"\b(?:SR|UR|R|U|C)\s+star\b|\bstar\s+(?:parallel|foil|holo)\b", re.IGNORECASE)
 SMALL_WORDS = {"of", "the", "no", "x", "and", "de", "von", "van", "to", "a", "an", "in", "on", "from", "with", "for"}
 
 
@@ -355,7 +359,12 @@ def stars(title):
     found = re.search(rf"\b(?:{RARITY_CODES})\s?(\*{{1,3}})(?![*\w])", text)
     if not found:
         found = re.search(r"(?<![A-Za-z])(?:SR|UR|R|U|C)(\+{1,3})(?![+\w])", text)   # "SR++"
-    return len(found.group(1)) if found else None
+    if found:
+        return len(found.group(1))
+    found = PARALLEL_NUMBER.search(text)                                             # "SR Parallel 2"
+    if found:
+        return int(found.group(1))
+    return 1 if BARE_STAR.search(text) else None                                     # "R Star Parallel"
 
 
 def grade(item):
@@ -401,6 +410,7 @@ def card_name(title):
     text = CARD_NUMBER.sub(" ", text)
     text = re.sub(r"\b(?:one|two|three|single|double|triple|[123])[\s-]*stars?\b", " ", text, flags=re.IGNORECASE)
     text = re.sub(r"\bstars?[\s-]*[123](?![\w.])", " ", text, flags=re.IGNORECASE)
+    text = PARALLEL_NUMBER.sub(" ", text)
     text = re.sub(r"(?<![A-Za-z])(?:SR|UR|R|U|C)\+{1,3}(?![+\w])", " ", text)
     text = re.sub(r"(?<![\d.])[123]\s?[\u2605*]+", " ", text)
     text = re.sub(rf"\b(?:{RARITY_CODES})\s?[\u2605*]+", " ", text)
