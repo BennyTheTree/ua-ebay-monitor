@@ -54,7 +54,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           commit_state() {
-            for file in seen.json state.json; do
+            for file in seen.json state.json three_stars.json; do
               if [ -e "$file" ]; then git add "$file"; fi
             done
             if git diff --cached --quiet; then return 1; fi

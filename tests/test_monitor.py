@@ -541,6 +541,44 @@ class MonitorTest(unittest.TestCase):
         self.assertIsNone(monitor.photo_stars(REAL_READ_PHOTO(f"{BASE}/photos/promo.png")))
         self.assertEqual(REAL_READ_PHOTO(f"{BASE}/photos/missing.png"), [])
 
+    def test_three_star_alerts_are_listed_for_the_phone_widget(self):
+        self.established("alpha")
+        WORLD.listings["alpha"] = [
+            item(1, title="Union Arena Bleach Ichigo Kurosaki 3 Star"),
+            item(2, title="PSA 10 Union Arena Bleach Rukia Kuchiki 3 Star", condition="Graded"),
+            item(3, title="PSA 10 Union Arena Bleach Renji Abarai 2 Star", condition="Graded"),
+            item(4, title="Union Arena Kurosaki Ichigo SR Parallel BLEACH 265089", price="632.30"),
+        ]
+        WORLD.photo_text["pic4"] = ["UA01BT/BLC-1-100 SR***"]
+        found_at = int(CLOCK.now + 120)        # when the run starts
+        self.run_monitor(event="workflow_dispatch")
+        listed = json.loads(Path("three_stars.json").read_text())
+        self.assertEqual(listed["items"], [
+            {"id": "1", "name": "Ichigo Kurosaki", "grade": "Raw", "price": "$150",
+             "url": "https://www.ebay.com/itm/1", "at": found_at},
+            {"id": "2", "name": "Rukia Kuchiki", "grade": "PSA 10", "price": "$150",
+             "url": "https://www.ebay.com/itm/2", "at": found_at},
+            {"id": "4", "name": "Kurosaki Ichigo", "grade": "Raw", "price": "$632.30",
+             "url": "https://www.ebay.com/itm/4", "at": found_at},
+        ])
+
+    def test_three_star_list_puts_the_newest_first_and_keeps_forty(self):
+        self.established("alpha")
+        WORLD.listings["alpha"] = [item(n, title=f"Union Arena Card {n} 3 Star") for n in range(100, 139)]
+        self.run_monitor(event="workflow_dispatch")
+        WORLD.listings["alpha"] = [item(n, title=f"Union Arena Card {n} 3 Star") for n in (200, 201, 100)]
+        self.run_monitor(event="workflow_dispatch")
+        ids = [entry["id"] for entry in json.loads(Path("three_stars.json").read_text())["items"]]
+        self.assertEqual(ids[:3], ["200", "201", "100"], "the newest alerts lead, and none is listed twice")
+        self.assertEqual(len(ids), 40)
+        self.assertNotIn("138", ids, "the oldest drops off the end")
+
+    def test_three_star_list_is_left_alone_when_nothing_new_is_found(self):
+        self.established("alpha")
+        Path("three_stars.json").write_text('{"items": [], "updated": 5}\n')
+        self.run_monitor(event="workflow_dispatch")
+        self.assertEqual(Path("three_stars.json").read_text(), '{"items": [], "updated": 5}\n')
+
     def test_graded_cards_are_alerted_at_any_rarity(self):
         self.established("alpha")
         WORLD.listings["alpha"] = [

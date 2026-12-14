@@ -96,6 +96,9 @@ EVENT = os.environ.get("GITHUB_EVENT_NAME", "")
 SEEN_FILE = Path("seen.json")
 STATE_FILE = Path("state.json")
 SEARCHES_FILE = Path("searches.json")
+# The newest three-star alerts, raw or graded. The phone widget reads this file.
+THREE_STARS_FILE = Path("three_stars.json")
+THREE_STARS_KEPT = 40
 
 TIMEOUT = (10, 20)            # seconds to connect, seconds to wait for a reply
 TELEGRAM_GAP = 1.1            # seconds between Telegram messages
@@ -779,6 +782,28 @@ def save_if_changed(path, text):
     path.write_text(text)
 
 
+def list_three_stars(items, now):
+    """Put newly found three-star listings at the top of the widget's list."""
+    newest = []
+    for item in items:
+        card = describe(item)
+        if card["highlight"]:
+            number = str(item.get("legacyItemId") or "")
+            newest.append({
+                "id": number or str(item["itemId"]), "name": card["name"], "grade": grade(item),
+                "price": card["price"], "url": f"https://www.ebay.com/itm/{number}" if number else item_url(item),
+                "at": int(now),
+            })
+    if not newest:
+        return
+    saved = load_json(THREE_STARS_FILE, {})
+    older = saved.get("items") if isinstance(saved, dict) else None
+    known = {entry["id"] for entry in newest}
+    older = [e for e in older or [] if isinstance(e, dict) and e.get("id") not in known]
+    listed = {"updated": int(now), "items": (newest + older)[:THREE_STARS_KEPT]}
+    save_if_changed(THREE_STARS_FILE, json.dumps(listed, indent=1, ensure_ascii=False) + "\n")
+
+
 def warn_once(telegram, state, key, text, fingerprint="sent"):
     """Report a problem with the monitor itself, once per distinct problem."""
     notes = state.setdefault("notices", {})
@@ -1049,6 +1074,7 @@ def run(state, seen, first_run, now):
                 "update EBAY_CERT_ID in the repository's Actions secrets.",
             )
 
+    list_three_stars([item for item, _ in fresh], now)
     delivered, telegram_down = deliver(telegram, fresh, seen)
 
     if telegram.moved_to:

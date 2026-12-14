@@ -115,6 +115,8 @@ without alerting, then carry on from there.
 - `monitor.py`: the monitor. Settings are at the top of the file.
 - `searches.json`: your searches.
 - `seen.json`, `state.json`: the monitor's memory, saved by each run. No need to edit these.
+- `three_stars.json`: the 40 newest three-star alerts (raw or graded), newest
+  first. The phone widget reads this file, so don't delete or rename it.
 - `.github/workflows/monitor.yml`: when and how GitHub runs it.
 - `tests/`: checks for the script. Run with `python -m unittest discover -s tests -b`.
 
