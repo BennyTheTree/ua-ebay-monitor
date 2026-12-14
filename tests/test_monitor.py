@@ -7,6 +7,8 @@ takes seconds. Nothing here touches the real services.
 Run from the repository folder:  python -m unittest discover -s tests -b
 """
 
+import importlib.util
+import io
 import json
 import os
 import re
@@ -58,6 +60,10 @@ class World:
         self.runs = []              # GitHub's run history, newest first
         self.runs_status = 200
         self.slow_search = 0        # real seconds to stall searches
+        self.photo_text = {}        # part of a photo's address -> the lines of text "printed" in it
+        self.photos_read = []       # addresses of the photos the monitor looked at
+        self.photo_seconds = 0      # how long reading one photo takes
+        self.photo_files = {}       # file name -> image bytes served under /photos/
 
 
 def html_is_valid(text):
@@ -85,6 +91,15 @@ class Handler(BaseHTTPRequestHandler):
     def do_GET(self):
         world, url = self.world, urlparse(self.path)
         query = parse_qs(url.query)
+        if url.path.startswith("/photos/"):
+            data = world.photo_files.get(url.path.rsplit("/", 1)[1])
+            if data is None:
+                return self.reply(404, {})
+            self.send_response(200)
+            self.send_header("Content-Type", "image/png")
+            self.send_header("Content-Length", str(len(data)))
+            self.end_headers()
+            return self.wfile.write(data)
         if url.path.endswith("/actions/runs"):
             if world.runs_status != 200:
                 return self.reply(world.runs_status, {"message": "nope"})
@@ -162,8 +177,44 @@ os.environ.pop("TELEGRAM_ADMIN_CHAT_ID", None)
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 import monitor  # noqa: E402
 
+
+
+def read_photo(url):
+    """Stands in for downloading a listing photo and running OCR over it."""
+    WORLD.photos_read.append(url)
+    CLOCK.now += WORLD.photo_seconds
+    shown = next((text for part, text in WORLD.photo_text.items() if part in url), [])
+    if isinstance(shown, Exception):
+        raise shown
+    return list(shown)
+
+
+FONT = "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"
+CAN_RUN_OCR = Path(FONT).exists() and all(
+    importlib.util.find_spec(name) for name in ("rapidocr", "onnxruntime", "PIL")
+)
+
+
+def card_picture(small_print):
+    """A photo of a made-up card on a desk, with the card number and rarity in small print."""
+    from PIL import Image, ImageDraw, ImageFont
+    picture = Image.new("RGB", (1200, 1600), (96, 82, 70))
+    draw = ImageDraw.Draw(picture)
+    draw.rounded_rectangle((150, 130, 1050, 1390), radius=40, fill=(236, 232, 222), outline=(40, 40, 40), width=6)
+    draw.rectangle((200, 200, 1000, 900), fill=(120, 150, 200))
+    draw.text((220, 930), "Ichigo Kurosaki", font=ImageFont.truetype(FONT, 54), fill=(20, 20, 20))
+    draw.text((220, 1040), "When this card attacks, draw 1 card.", font=ImageFont.truetype(FONT, 30), fill=(30, 30, 30))
+    draw.text((880, 1250), "4000", font=ImageFont.truetype(FONT, 50), fill=(150, 20, 20))
+    draw.text((200, 1335), small_print, font=ImageFont.truetype(FONT, 20), fill=(25, 25, 25))
+    data = io.BytesIO()
+    picture.save(data, "PNG")
+    return data.getvalue()
+
+
 monitor.time = CLOCK
 monitor.TIMEOUT = (2, 0.4)
+REAL_READ_PHOTO = monitor.read_photo
+monitor.read_photo = read_photo
 EBAY_DAILY_LIMIT = 5000
 
 
@@ -358,6 +409,137 @@ class MonitorTest(unittest.TestCase):
         self.assertEqual(
             self.seen(), {f"v1|{n}|0" for n in (1, 2, 3, 4, 5, 6)}, "hidden cards must not be looked at again",
         )
+
+    def test_unstated_stars_are_read_from_the_photo(self):
+        self.established("alpha")
+        WORLD.listings["alpha"] = [item(6, title="Union Arena Kurosaki Ichigo SR Parallel BLEACH 265089")]
+        WORLD.photo_text["pic6"] = ["4000", "\u30C8\u30EA\u30AC\u30FC", "UA01BT/BLC-1-100 SR***"]
+        self.run_monitor(event="workflow_dispatch")
+        self.assertEqual(WORLD.photos_read, ["https://i.ebayimg.com/images/g/pic6/s-l1600.jpg"])
+        card = WORLD.sent[0]
+        self.assertEqual(
+            card["caption"], "\U0001F7E9" * 8 + "\n<b>Kurosaki Ichigo</b>\n\u2605\u2605\u2605  \u00B7  Raw\n<b>$150</b>",
+        )
+        self.assertEqual(card["reply_markup"]["inline_keyboard"][0][0]["style"], "success")
+
+    def test_photo_showing_fewer_than_three_stars_hides_a_raw_card(self):
+        self.established("alpha")
+        WORLD.listings["alpha"] = [
+            item(6, title="Union Arena Izuku Midoriya SR Holo UE25BT/MHA-2-026"),
+            item(7, title="Union Arena Nishino Flower Parallel UA59BT/UPD-1-015"),
+        ]
+        WORLD.photo_text["pic6"] = ["UE25BT/MHA-2-026", "SR\u2605\u2605", "UE25BT/MHA-2-026 SR*\u2605"]
+        WORLD.photo_text["pic7"] = ["UA59BT/UPD-1-015U*", "UA59BT/UPD-1-015 U\u2605"]
+        self.run_monitor(event="workflow_dispatch")
+        self.assertEqual(WORLD.sent, [])
+        self.assertEqual(self.seen(), {"v1|6|0", "v1|7|0"}, "hidden cards must not be looked at again")
+
+    def test_a_single_low_star_reading_is_not_trusted_enough_to_hide_a_card(self):
+        # OCR sometimes misses a star, so one reading of "two stars" could be a three-star card.
+        self.established("alpha")
+        WORLD.listings["alpha"] = [item(6, title="Union Arena Kurosaki Ichigo SR Parallel BLEACH 265089")]
+        WORLD.photo_text["pic6"] = ["UA01BT/BLC-1-100", "SR\u2605\u2605"]
+        self.run_monitor(event="workflow_dispatch")
+        self.assertEqual(self.linked(), ["6"])
+        self.assertEqual(WORLD.sent[0]["caption"], "<b>Kurosaki Ichigo</b>\nRaw\n<b>$150</b>")
+
+    def test_listing_is_kept_when_its_photo_cannot_be_read(self):
+        self.established("alpha")
+        WORLD.listings["alpha"] = [
+            item(6, title="Ichigo Kurosaki WINNER Union Arena BLEACH"),          # no stars printed on it
+            item(7, title="Union Arena Sukuna OBC Winner Prize Promo Rare 105"),
+            item(8, title="Union Arena Kurosaki Ichigo SR Parallel BLEACH 265089", image=None),
+        ]
+        WORLD.photo_text["pic6"] = ["UAPR/BLC-1-041 UR NOT FORSALE"]
+        WORLD.photo_text["pic7"] = RuntimeError("the OCR engine fell over")
+        self.assertEqual(self.run_monitor(event="workflow_dispatch"), 0)
+        self.assertEqual(self.linked(), ["6", "7", "8"])
+        self.assertEqual([m["text"].split("\n")[1] for m in WORLD.sent], ["Raw", "Raw", "Raw"])
+
+    def test_photos_are_only_read_for_raw_cards_whose_title_leaves_the_stars_out(self):
+        self.established("alpha")
+        WORLD.listings["alpha"] = [
+            item(1, title="Union Arena Bleach Ichigo Kurosaki 3 Star"),
+            item(2, title="Union Arena Bleach Rukia Kuchiki 2 Star"),
+            item(3, title="PSA 10 Union Arena Bleach Renji Abarai 005 Japanese", condition="Graded"),
+            item(4, title="Union Arena Bleach Booster Box Sealed"),
+            item(5, title="Union Arena Kurosaki Ichigo SR Parallel BLEACH 265089"),
+        ]
+        self.run_monitor(event="workflow_dispatch")
+        self.assertEqual(WORLD.photos_read, ["https://i.ebayimg.com/images/g/pic5/s-l1600.jpg"])
+        self.assertEqual(self.linked(), ["1", "3", "5"])
+
+    def test_listings_already_on_ebay_when_a_search_is_added_are_not_read(self):
+        self.established("alpha")
+        self.searches("alpha", "beta")
+        WORLD.listings["beta"] = [item(5, title="Union Arena Kurosaki Ichigo SR Parallel BLEACH 265089")]
+        self.run_monitor()
+        self.assertEqual(WORLD.photos_read, [])
+
+    def test_a_second_photo_is_tried_when_the_first_shows_no_stars(self):
+        self.established("alpha")
+        WORLD.listings["alpha"] = [item(
+            6, title="Union Arena Kurosaki Ichigo SR Parallel BLEACH 265089",
+            additionalImages=[
+                {"imageUrl": "https://i.ebayimg.com/images/g/back6/s-l225.jpg"},
+                {"imageUrl": "https://i.ebayimg.com/images/g/close6/s-l225.jpg"},
+                {"imageUrl": "https://i.ebayimg.com/images/g/extra6/s-l225.jpg"},
+            ],
+        )]
+        WORLD.photo_text["close6"] = ["UA01BT/BLC-1-100 SR\u2605\u2605\u2605"]
+        self.run_monitor(event="workflow_dispatch")
+        self.assertEqual(WORLD.photos_read, [
+            "https://i.ebayimg.com/images/g/pic6/s-l1600.jpg",
+            "https://i.ebayimg.com/images/g/back6/s-l1600.jpg",
+            "https://i.ebayimg.com/images/g/close6/s-l1600.jpg",
+        ])
+        self.assertIn("\u2605\u2605\u2605  \u00B7  Raw", WORLD.sent[0]["caption"])
+
+    def test_reading_photos_cannot_hold_up_a_run_for_long(self):
+        self.established("alpha")
+        WORLD.listings["alpha"] = [
+            item(n, title=f"Union Arena Kurosaki Ichigo SR Parallel BLEACH 2650{n}") for n in range(10, 22)
+        ]
+        WORLD.photo_seconds = 40
+        self.run_monitor(event="workflow_dispatch")
+        self.assertEqual(len(WORLD.photos_read), 3, "about two minutes of reading, then the rest go out unread")
+        self.assertEqual(sorted(self.linked()), [str(n) for n in range(10, 22)])
+
+    def test_star_counts_are_taken_from_what_ocr_really_returns(self):
+        cases = [
+            # Lines exactly as OCR read them off real listing photos.
+            (["UA54BT/MST-1-060 SR***"], 3),
+            (["EX15BT/BLC-4-004", "SR*\u2605\u2605"], 3),
+            (["UA01BT/BLC-1-100-SR**\u2605"], 3),
+            (["SRk\u2605\u2605"], 3),                                       # a star misread as a letter
+            (["UA03BT/HTR-1-035 SB**k"], 3),
+            (["EX15BT/BLC-4:004SR\u2605\u2605", "EX15BT/BLC-4-004 SR\u2605\u2605\u2605"], 3),   # one reading missed a star
+            (["EX07BT/BLC-2-034 SR**", "SR*\u2605"], 2),
+            (["UA59BT/UPD-1-015U*", "UA59BT/UPD-1-015 U\u2605"], 1),
+            (["5R\u2605\u2605", "EX07BT/BLC-2-030 SB*"], 2),
+            # Not enough to go on.
+            (["EX07BT/BLC-2-034 SR**"], None),                    # a single reading below three
+            (["UA08BT/BLC-1-047", "SR"], None),                   # no stars seen
+            (["UAPR/BLC-1-041 UR NOT FORSALE"], None),
+            (["\u2605\u2605\u2605\u2605\u2605 Top Rated Seller", "*** FREE SHIPPING ***"], None),   # stars that aren't a rarity
+            (["SR****", "SR\u2605\u2605\u2605\u2605"], None),                         # no card has four stars
+            ([], None),
+        ]
+        for lines, count in cases:
+            with self.subTest(lines=lines):
+                self.assertEqual(monitor.photo_stars(lines), count)
+
+    @unittest.skipUnless(CAN_RUN_OCR, "needs rapidocr, onnxruntime, Pillow and the DejaVu font")
+    def test_real_ocr_reads_the_stars_printed_on_a_card(self):
+        WORLD.photo_files = {
+            "three.png": card_picture("UA01BT/BLC-1-100 SR\u2605\u2605\u2605"),
+            "two.png": card_picture("EX07BT/BLC-2-034 SR\u2605\u2605"),
+            "promo.png": card_picture("UAPR/BLC-1-041 UR"),
+        }
+        self.assertEqual(monitor.photo_stars(REAL_READ_PHOTO(f"{BASE}/photos/three.png")), 3)
+        self.assertEqual(monitor.photo_stars(REAL_READ_PHOTO(f"{BASE}/photos/two.png")), 2)
+        self.assertIsNone(monitor.photo_stars(REAL_READ_PHOTO(f"{BASE}/photos/promo.png")))
+        self.assertEqual(REAL_READ_PHOTO(f"{BASE}/photos/missing.png"), [])
 
     def test_graded_cards_are_alerted_at_any_rarity(self):
         self.established("alpha")

@@ -13,15 +13,19 @@ How it works:
   marked as seen once its alert has actually been delivered.
 * An alert is a photo card showing the card's name, star rarity, grade and
   price, read from the seller's title, with a button to the listing.
+* When a raw card's title leaves its stars out, they are read off the listing
+  photo (OCR) instead.
 * Network hiccups are retried and never crash a run. Lasting problems are
   reported in Telegram once instead of failing silently.
 """
 
 import base64
 import html
+import importlib.util
 import json
 import os
 import re
+import subprocess
 import sys
 import time
 from datetime import datetime, timedelta, timezone
@@ -50,12 +54,22 @@ SKIP_SEALED_PRODUCTS = True
 
 # Raw (ungraded) cards are only alerted when they have at least this many
 # stars, so raw one- and two-star cards are ignored. Graded cards are alerted
-# at any rarity. A raw listing whose title doesn't state its stars is still
-# alerted, because it can't be ruled out. 0 alerts on every raw card.
+# at any rarity. A raw listing whose stars can't be worked out, from its title
+# or its photo, is still alerted, because it can't be ruled out. 0 alerts on
+# every raw card.
 RAW_MIN_STARS = 3
 
 # Three-star cards stand out: a green bar across the top of the alert and a
 # green button. (Telegram does not let a bot colour the message bubble itself.)
+# When a raw card's title doesn't state its stars, they are read off the
+# listing photo instead (the rarity is printed beside the card number). Three
+# stars gets the green alert, one or two is hidden like any other raw card
+# under RAW_MIN_STARS, and a photo that can't be read changes nothing.
+READ_PHOTOS = True
+PHOTOS_PER_LISTING = 3    # the main photo, then up to two more if it shows no stars
+PHOTO_TIME_BUDGET = 90    # seconds one run will spend reading photos
+OCR_PACKAGES = ["rapidocr==3.10.1", "onnxruntime==1.32.0"]
+
 HIGHLIGHT_STARS = 3
 GREEN_BAR = "\U0001F7E9" * 8
 
@@ -446,7 +460,7 @@ def card_name(title):
 def describe(item):
     """The four things an alert shows: name, rarity, grade and price."""
     title = str(item.get("title") or "")
-    count = stars(title)
+    count = stars(title) or item.get("photoStars")
     return {
         "highlight": count == HIGHLIGHT_STARS,
         "name": card_name(title),
@@ -466,6 +480,141 @@ def photo_urls(item):
         return []
     large = re.sub(r"/s-l\d+\.", "/s-l800.", original.replace("/thumbs/images/", "/images/"))
     return [large, original] if large != original else [original]
+
+
+# ------------------------------------------------------------ photo reading
+
+# A card number as printed on the card, allowing for OCR's slips: UA01BT/BLC-1-100, EX15BT/BLC-4:004
+PRINTED_NUMBER = r"[A-Z]{2,4}\d{0,2}[A-Z]{0,2}\s*/\s*[A-Z0-9]{1,4}\s*-\s*\d\s*[-:.]\s*[A-Z]{0,2}\d{2,3}"
+STAR_MARKS = "\u2605\u2606\u2729\u2B50*"
+STAR_LOOKALIKES = "kKxX\u5927\u6C34"      # what OCR sometimes makes of a star
+# The rarity with its stars, either straight after the card number or on a line of its own.
+PRINTED_RARITY = re.compile(
+    rf"(?:{PRINTED_NUMBER}[\s.-]*[A-Z0-9]{{0,3}}?|^[\s.-]*(?:S[RB8]|5R|UR|[RUC]))"
+    rf"\s*([{STAR_MARKS}{STAR_LOOKALIKES}]+)\s*$",
+    re.IGNORECASE,
+)
+
+
+def printed_stars(line):
+    """The star count in one line of OCR text, if the line is a card's printed rarity."""
+    found = PRINTED_RARITY.search(line)
+    if not found or len(found.group(1)) > 3 or not any(mark in found.group(1) for mark in STAR_MARKS):
+        return None
+    return len(found.group(1))
+
+
+def photo_stars(lines):
+    """How many stars a card's printed rarity shows, from the text OCR found in its photos.
+
+    Three stars seen once is believed. OCR sometimes misses a star, so a lower
+    count is only believed when two readings both saw stars.
+    """
+    counts = [count for count in map(printed_stars, lines) if count]
+    if 3 in counts:
+        return 3
+    return max(counts) if len(counts) >= 2 else None
+
+
+_OCR = None     # the loaded OCR engine, or False once loading it has failed
+
+
+def ocr_engine():
+    """Load the OCR engine, installing it first if this machine doesn't have it yet.
+
+    It is only needed for the few listings a day that leave their stars out,
+    so it is not installed on every run.
+    """
+    global _OCR
+    if _OCR is None:
+        _OCR = False
+        if importlib.util.find_spec("rapidocr") is None:
+            if os.environ.get("INSTALL_OCR") != "1":
+                raise RuntimeError("the rapidocr package is not installed")
+            print("  installing the photo reader")
+            subprocess.run(
+                [sys.executable, "-m", "pip", "install", "--quiet", "--disable-pip-version-check", *OCR_PACKAGES],
+                check=True, timeout=240, stdout=subprocess.DEVNULL,
+            )
+            importlib.invalidate_caches()
+        import cv2
+        import numpy
+        from rapidocr import RapidOCR
+        _OCR = (RapidOCR(params={"Global.log_level": "error", "Global.max_side_len": 4000}), cv2, numpy)
+    if not _OCR:
+        raise RuntimeError("the photo reader is not available")
+    return _OCR
+
+
+def read_photo(url):
+    """Every line of text OCR finds in a listing photo.
+
+    The rarity is tiny print, so the area around a card number gets a second,
+    enlarged look, and a photo that shows no rarity is read again at twice its size.
+    """
+    engine, cv2, numpy = ocr_engine()
+    reply = http("GET", url, attempts=2)
+    image = None
+    if reply.status_code == 200:
+        image = cv2.imdecode(numpy.frombuffer(reply.content, numpy.uint8), cv2.IMREAD_COLOR)
+    if image is None:
+        return []
+
+    def scan(picture):
+        result = engine(picture)
+        if result is None or result.txts is None:
+            return []
+        return list(zip(result.txts, result.boxes))
+
+    def look(picture, zoom):
+        found = scan(picture)
+        lines = [text for text, _ in found]
+        for text, box in found:
+            if not (re.search(PRINTED_NUMBER, text, re.IGNORECASE) or printed_stars(text)):
+                continue
+            # The line's box, stretched to take in whatever is printed after the number.
+            x0, x1 = min(p[0] for p in box), max(p[0] for p in box)
+            y0, y1 = min(p[1] for p in box), max(p[1] for p in box)
+            wide, high = x1 - x0, y1 - y0
+            if wide >= high:
+                x0, x1, y0, y1 = x0 - 0.25 * wide, x1 + 1.3 * wide, y0 - 1.2 * high, y1 + 1.2 * high
+            else:
+                x0, x1, y0, y1 = x0 - 1.2 * wide, x1 + 1.2 * wide, y0 - 1.3 * high, y1 + 1.3 * high
+            close_up = picture[max(int(y0), 0):max(int(y1), 0), max(int(x0), 0):max(int(x1), 0)]
+            if close_up.size:
+                enlarged = cv2.resize(close_up, None, fx=zoom, fy=zoom, interpolation=cv2.INTER_CUBIC)
+                lines += [text for text, _ in scan(enlarged)]
+        return lines
+
+    lines = look(image, 3)
+    if not any(printed_stars(line) for line in lines):
+        lines += look(cv2.resize(image, None, fx=2, fy=2, interpolation=cv2.INTER_CUBIC), 2)
+    return lines
+
+
+def needs_photo_check(item):
+    """A raw card whose title doesn't say how many stars it has."""
+    return grade(item) == "Raw" and stars(str(item.get("title") or "")) is None
+
+
+def stars_in_photos(item, deadline):
+    """Read a listing's photos until one shows the card's stars; None if none does."""
+    urls = [(item.get("image") or {}).get("imageUrl")]
+    urls += [(extra or {}).get("imageUrl") for extra in item.get("additionalImages") or []]
+    large = [re.sub(r"/s-l\d+\.", "/s-l1600.", url.replace("/thumbs/images/", "/images/")) for url in urls if url]
+    lines = []
+    for url in list(dict.fromkeys(large))[:PHOTOS_PER_LISTING]:
+        if time.monotonic() >= deadline:
+            break
+        try:
+            lines += read_photo(url)
+        except Exception as error:      # whatever goes wrong, the listing is still sent
+            print(f"  could not read a photo ({scrub(f'{type(error).__name__}: {error}')[:150]})")
+            continue
+        count = photo_stars(lines)
+        if count:
+            return count
+    return None
 
 
 def format_item(item):
@@ -801,6 +950,7 @@ def run(state, seen, first_run, now):
         auth_problem = str(error)
 
     fresh, queued, added, checked, misses = [], set(), [], 0, 0
+    reading_until = None
     for search in due if token else []:
         label = str(search.get("label") or search["q"])
         sig = signature(search)
@@ -854,6 +1004,20 @@ def run(state, seen, first_run, now):
                 print(f"  skipped raw card under {RAW_MIN_STARS} stars: {str(item.get('title'))[:80]}")
             seen.add(item["itemId"])
             new_items.remove(item)
+        for item in [item for item in new_items if READ_PHOTOS and sig in seeded and needs_photo_check(item)]:
+            if reading_until is None:
+                reading_until = time.monotonic() + PHOTO_TIME_BUDGET
+            count = stars_in_photos(item, reading_until)
+            if count is None:
+                continue
+            shown = f"{count} star{'s' if count > 1 else ''} in its photo: {str(item.get('title'))[:80]}"
+            if count < RAW_MIN_STARS:
+                print(f"  skipped raw card showing {shown}")
+                seen.add(item["itemId"])
+                new_items.remove(item)
+            else:
+                print(f"  found {shown}")
+                item["photoStars"] = count
         if sig not in seeded:
             # A search being watched for the first time: note what is already
             # listed without alerting, so only listings from now on are sent.

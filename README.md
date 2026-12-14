@@ -40,9 +40,22 @@ words "sealed" or "booster box" in the title of an ungraded listing.
 
 Raw (ungraded) cards are only alerted when they are three-star. Graded cards
 are alerted at any rarity. A card counts as graded when eBay marks it graded
-or its title states a grade such as PSA 10. A raw listing whose title doesn't
-state its stars still comes through, because it can't be ruled out. To change
-the cut-off, edit `RAW_MIN_STARS` at the top of `monitor.py`.
+or its title states a grade such as PSA 10. To change the cut-off, edit
+`RAW_MIN_STARS` at the top of `monitor.py`.
+
+When a raw listing's title doesn't state its stars, the monitor reads them off
+the listing photo (OCR), from the rarity printed beside the card number:
+
+- Three stars in the photo: alerted as a three-star, green bar and all.
+- One or two stars, read twice over: hidden, like any other raw card under
+  three stars. A single reading isn't trusted, because OCR can miss a star.
+- Nothing readable (small or blurry photo, sleeve glare, a promo with no
+  stars printed): alerted as before, with the rarity left off.
+
+Checked against 195 real listings (December 2026): it read the stars on 51 of
+89 three-star cards and made no wrong calls. The rest were unreadable, so they
+are treated exactly as before. Set `READ_PHOTOS = False` at the top of
+`monitor.py` to switch this off.
 
 ## How often each search is checked
 
@@ -65,7 +78,7 @@ Fewer searches does.
 - **A photo card per listing**: the card's photo, then its name, star rarity,
   grade (Raw, or the grader and grade) and price, with a **View on eBay**
   button. These are read from the seller's title, so an odd title can give an
-  odd name. Rarity is left off when the title doesn't state it.
+  odd name. Rarity is left off when neither the title nor the photo shows it.
   Three-star cards get a green bar across the top and a green button.
 - **+N more**: when a run finds more than 12, the first 10 get their own card
   and the rest are listed ten per message, each line linking to its listing.
