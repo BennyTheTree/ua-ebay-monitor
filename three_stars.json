@@ -1,6 +1,14 @@
 {
- "updated": 1797585730,
+ "updated": 1797588634,
  "items": [
+  {
+   "id": "407441482733",
+   "name": "Ichigo Kurosaki Signed",
+   "grade": "Graded",
+   "price": "$1,299",
+   "url": "https://www.ebay.com/itm/407441482733",
+   "at": 1797588634
+  },
   {
    "id": "237256559268",
    "name": "Tanjiro Kamado",
@@ -311,14 +319,6 @@
    "grade": "Raw",
    "price": "$596.99",
    "url": "https://www.ebay.com/itm/128252237981",
-   "at": 1797323530
-  },
-  {
-   "id": "128252236103",
-   "name": "Silence Suzuka Stamp Sig",
-   "grade": "Raw",
-   "price": "$896.47",
-   "url": "https://www.ebay.com/itm/128252236103",
    "at": 1797323530
   }
  ]
