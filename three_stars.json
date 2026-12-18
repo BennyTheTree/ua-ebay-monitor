@@ -1,6 +1,14 @@
 {
- "updated": 1797592697,
+ "updated": 1797595574,
  "items": [
+  {
+   "id": "307341688401",
+   "name": "Dst Senku Ishigami",
+   "grade": "PSA 10",
+   "price": "$2,499.99",
+   "url": "https://www.ebay.com/itm/307341688401",
+   "at": 1797595574
+  },
   {
    "id": "920268751794",
    "name": "Sylphiette",
@@ -312,14 +320,6 @@
    "price": "$17,985.80",
    "url": "https://www.ebay.com/itm/227617357835",
    "at": 1797328824
-  },
-  {
-   "id": "860235467558",
-   "name": "Emilia",
-   "grade": "PSA 10",
-   "price": "$1,860.77",
-   "url": "https://www.ebay.com/itm/860235467558",
-   "at": 1797326174
   }
  ]
 }
