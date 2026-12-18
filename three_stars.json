@@ -1,6 +1,14 @@
 {
- "updated": 1797571335,
+ "updated": 1797574817,
  "items": [
+  {
+   "id": "801055854218",
+   "name": "Gurren Lagann Nia Signature",
+   "grade": "Raw",
+   "price": "$523.98",
+   "url": "https://www.ebay.com/itm/801055854218",
+   "at": 1797574817
+  },
   {
    "id": "237256169656",
    "name": "Izuku Midoriya",
@@ -312,14 +320,6 @@
    "price": "$1,234.87",
    "url": "https://www.ebay.com/itm/128252226413",
    "at": 1797323292
-  },
-  {
-   "id": "801044600202",
-   "name": "Himura Signature",
-   "grade": "PSA 10",
-   "price": "$1,394.98",
-   "url": "https://www.ebay.com/itm/801044600202",
-   "at": 1797320174
   }
  ]
 }
