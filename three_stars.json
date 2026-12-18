@@ -1,6 +1,14 @@
 {
- "updated": 1797588634,
+ "updated": 1797592697,
  "items": [
+  {
+   "id": "920268751794",
+   "name": "Sylphiette",
+   "grade": "Raw",
+   "price": "$550",
+   "url": "https://www.ebay.com/itm/920268751794",
+   "at": 1797592697
+  },
   {
    "id": "407441482733",
    "name": "Ichigo Kurosaki Signed",
@@ -312,14 +320,6 @@
    "price": "$1,860.77",
    "url": "https://www.ebay.com/itm/860235467558",
    "at": 1797326174
-  },
-  {
-   "id": "128252237981",
-   "name": "Special Week Stamp Sig",
-   "grade": "Raw",
-   "price": "$596.99",
-   "url": "https://www.ebay.com/itm/128252237981",
-   "at": 1797323530
   }
  ]
 }
