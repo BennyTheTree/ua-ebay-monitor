@@ -1,6 +1,14 @@
 {
- "updated": 1797650893,
+ "updated": 1797662657,
  "items": [
+  {
+   "id": "117574421072",
+   "name": "Yuji Itadori",
+   "grade": "PSA 10",
+   "price": "$3,000",
+   "url": "https://www.ebay.com/itm/117574421072",
+   "at": 1797662657
+  },
   {
    "id": "147735593487",
    "name": "Tokaiteio",
@@ -312,14 +320,6 @@
    "price": "$3,500",
    "url": "https://www.ebay.com/itm/920259653372",
    "at": 1797372983
-  },
-  {
-   "id": "407435913316",
-   "name": "Signature",
-   "grade": "PSA 9",
-   "price": "$900",
-   "url": "https://www.ebay.com/itm/407435913316",
-   "at": 1797367692
   }
  ]
 }
