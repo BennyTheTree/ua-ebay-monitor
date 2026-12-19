@@ -1,6 +1,14 @@
 {
- "updated": 1797673820,
+ "updated": 1797676701,
  "items": [
+  {
+   "id": "801060242283",
+   "name": "Shadow Signature",
+   "grade": "Raw",
+   "price": "$767.98",
+   "url": "https://www.ebay.com/itm/801060242283",
+   "at": 1797676701
+  },
   {
    "id": "860246756732",
    "name": "Ichigo Kurosaki Signature",
@@ -312,14 +320,6 @@
    "price": "$768",
    "url": "https://www.ebay.com/itm/920261072929",
    "at": 1797406814
-  },
-  {
-   "id": "820487477856",
-   "name": "Rukia Kuchiki Holy Grail",
-   "grade": "Raw",
-   "price": "$3,200",
-   "url": "https://www.ebay.com/itm/820487477856",
-   "at": 1797402613
   }
  ]
 }
