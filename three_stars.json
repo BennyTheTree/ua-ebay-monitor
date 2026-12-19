@@ -1,6 +1,22 @@
 {
- "updated": 1797665537,
+ "updated": 1797666736,
  "items": [
+  {
+   "id": "820500061615",
+   "name": "Bleach",
+   "grade": "PSA 10",
+   "price": "$3,390.57",
+   "url": "https://www.ebay.com/itm/820500061615",
+   "at": 1797666736
+  },
+  {
+   "id": "820500062000",
+   "name": "Nikke",
+   "grade": "PSA 10",
+   "price": "$2,723.25",
+   "url": "https://www.ebay.com/itm/820500062000",
+   "at": 1797666736
+  },
   {
    "id": "820499995679",
    "name": "Bleach",
@@ -304,22 +320,6 @@
    "price": "$2,103.10",
    "url": "https://www.ebay.com/itm/960317474689",
    "at": 1797390376
-  },
-  {
-   "id": "336944018561",
-   "name": "Sequential Set Rem Emilia Signature",
-   "grade": "PSA 10",
-   "price": "$3,690",
-   "url": "https://www.ebay.com/itm/336944018561",
-   "at": 1797381017
-  },
-  {
-   "id": "147731239104",
-   "name": "Test Type-01 Pseudo DMS Phase Serialized 007/100",
-   "grade": "Raw",
-   "price": "$3,000",
-   "url": "https://www.ebay.com/itm/147731239104",
-   "at": 1797373090
   }
  ]
 }
