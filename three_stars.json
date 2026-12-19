@@ -1,6 +1,30 @@
 {
- "updated": 1797677897,
+ "updated": 1797690738,
  "items": [
+  {
+   "id": "377747436197",
+   "name": "Silhouette",
+   "grade": "Raw",
+   "price": "$554.09",
+   "url": "https://www.ebay.com/itm/377747436197",
+   "at": 1797690738
+  },
+  {
+   "id": "377747436204",
+   "name": "Mikumo Guinnemer",
+   "grade": "Raw",
+   "price": "$521.43",
+   "url": "https://www.ebay.com/itm/377747436204",
+   "at": 1797690738
+  },
+  {
+   "id": "377747435912",
+   "name": "Kuchiki Rukia",
+   "grade": "Raw",
+   "price": "$1,468.65",
+   "url": "https://www.ebay.com/itm/377747435912",
+   "at": 1797690738
+  },
   {
    "id": "801060284470",
    "name": "Gurren Lagann Nia Signature",
@@ -296,30 +320,6 @@
    "price": "$1,154",
    "url": "https://www.ebay.com/itm/801048625384",
    "at": 1797410289
-  },
-  {
-   "id": "801048610634",
-   "name": "Mikasa Ackerman Signature",
-   "grade": "PSA 10",
-   "price": "$1,505.98",
-   "url": "https://www.ebay.com/itm/801048610634",
-   "at": 1797410052
-  },
-  {
-   "id": "801048585182",
-   "name": "Reze Signature",
-   "grade": "PSA 10",
-   "price": "$3,261",
-   "url": "https://www.ebay.com/itm/801048585182",
-   "at": 1797409582
-  },
-  {
-   "id": "801048575154",
-   "name": "Reze",
-   "grade": "Raw",
-   "price": "$2,221",
-   "url": "https://www.ebay.com/itm/801048575154",
-   "at": 1797409333
   }
  ]
 }
