@@ -1,6 +1,14 @@
 {
- "updated": 1797738752,
+ "updated": 1797740066,
  "items": [
+  {
+   "id": "920274812932",
+   "name": "Gon Freecss",
+   "grade": "Raw",
+   "price": "$1,500",
+   "url": "https://www.ebay.com/itm/920274812932",
+   "at": 1797740066
+  },
   {
    "id": "960332013288",
    "name": "Reze Signature",
@@ -312,14 +320,6 @@
    "price": "$1,087.98",
    "url": "https://www.ebay.com/itm/801052226667",
    "at": 1797490821
-  },
-  {
-   "id": "307339333579",
-   "name": "Kmy Tanjiro Kamado",
-   "grade": "PSA 10",
-   "price": "$2,200",
-   "url": "https://www.ebay.com/itm/307339333579",
-   "at": 1797477495
   }
  ]
 }
