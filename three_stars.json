@@ -1,6 +1,22 @@
 {
- "updated": 1797791173,
+ "updated": 1797800790,
  "items": [
+  {
+   "id": "880221409994",
+   "name": "Silence Suzuka Sign",
+   "grade": "Raw",
+   "price": "$627.46",
+   "url": "https://www.ebay.com/itm/880221409994",
+   "at": 1797800790
+  },
+  {
+   "id": "880221435380",
+   "name": "Lavi",
+   "grade": "Raw",
+   "price": "$637.36",
+   "url": "https://www.ebay.com/itm/880221435380",
+   "at": 1797800790
+  },
   {
    "id": "327517805804",
    "name": "Chihiro Rokuhira Serialized Serial 100/100",
@@ -304,22 +320,6 @@
    "price": "$1,767.67",
    "url": "https://www.ebay.com/itm/366888498902",
    "at": 1797517450
-  },
-  {
-   "id": "366888500329",
-   "name": "Ichigo Kurosaki Signature",
-   "grade": "PSA 10",
-   "price": "$2,931.77",
-   "url": "https://www.ebay.com/itm/366888500329",
-   "at": 1797517450
-  },
-  {
-   "id": "366888497905",
-   "name": "Rukia Kuchiki",
-   "grade": "PSA 10",
-   "price": "$3,108.82",
-   "url": "https://www.ebay.com/itm/366888497905",
-   "at": 1797517333
   }
  ]
 }
