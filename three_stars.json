@@ -1,6 +1,14 @@
 {
- "updated": 1797690738,
+ "updated": 1797731535,
  "items": [
+  {
+   "id": "820503310056",
+   "name": "BT TSK Rimuru Signature Banger Case Hit",
+   "grade": "PSA 10",
+   "price": "$2,999",
+   "url": "https://www.ebay.com/itm/820503310056",
+   "at": 1797731535
+  },
   {
    "id": "377747436197",
    "name": "Silhouette",
@@ -312,14 +320,6 @@
    "price": "$2,205.87",
    "url": "https://www.ebay.com/itm/820487982770",
    "at": 1797412213
-  },
-  {
-   "id": "801048625384",
-   "name": "Roxy Signature",
-   "grade": "Raw",
-   "price": "$1,154",
-   "url": "https://www.ebay.com/itm/801048625384",
-   "at": 1797410289
   }
  ]
 }
