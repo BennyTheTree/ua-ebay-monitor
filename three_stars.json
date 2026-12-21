@@ -1,6 +1,14 @@
 {
- "updated": 1797857786,
+ "updated": 1797857893,
  "items": [
+  {
+   "id": "960336539127",
+   "name": "Rem Signature",
+   "grade": "PSA 10",
+   "price": "$2,196.12",
+   "url": "https://www.ebay.com/itm/960336539127",
+   "at": 1797857893
+  },
   {
    "id": "960336533350",
    "name": "Momo Signature",
@@ -312,14 +320,6 @@
    "price": "$2,000",
    "url": "https://www.ebay.com/itm/237256169656",
    "at": 1797571335
-  },
-  {
-   "id": "407440350976",
-   "name": "Gon Freecss",
-   "grade": "PSA 10",
-   "price": "$2,500",
-   "url": "https://www.ebay.com/itm/407440350976",
-   "at": 1797543735
   }
  ]
 }
