@@ -1,6 +1,14 @@
 {
- "updated": 1797800790,
+ "updated": 1797816016,
  "items": [
+  {
+   "id": "880224209725",
+   "name": "Izuku Midoriya Yellow",
+   "grade": "Raw",
+   "price": "$2,500",
+   "url": "https://www.ebay.com/itm/880224209725",
+   "at": 1797816016
+  },
   {
    "id": "880221409994",
    "name": "Silence Suzuka Sign",
@@ -311,14 +319,6 @@
    "grade": "Raw",
    "price": "$1,433.48",
    "url": "https://www.ebay.com/itm/366888496770",
-   "at": 1797517450
-  },
-  {
-   "id": "366888498902",
-   "name": "Ichigo Kurosaki",
-   "grade": "Raw",
-   "price": "$1,767.67",
-   "url": "https://www.ebay.com/itm/366888498902",
    "at": 1797517450
   }
  ]
