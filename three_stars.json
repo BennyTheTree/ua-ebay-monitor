@@ -1,6 +1,14 @@
 {
- "updated": 1797857893,
+ "updated": 1797859094,
  "items": [
+  {
+   "id": "147738528379",
+   "name": "Lavi",
+   "grade": "Raw",
+   "price": "$655.99",
+   "url": "https://www.ebay.com/itm/147738528379",
+   "at": 1797859094
+  },
   {
    "id": "960336539127",
    "name": "Rem Signature",
@@ -312,14 +320,6 @@
    "price": "$523.98",
    "url": "https://www.ebay.com/itm/801055854218",
    "at": 1797574817
-  },
-  {
-   "id": "237256169656",
-   "name": "Izuku Midoriya",
-   "grade": "Raw",
-   "price": "$2,000",
-   "url": "https://www.ebay.com/itm/237256169656",
-   "at": 1797571335
   }
  ]
 }
