@@ -1,6 +1,14 @@
 {
- "updated": 1797910338,
+ "updated": 1797911795,
  "items": [
+  {
+   "id": "860254578820",
+   "name": "Uryu Ishida",
+   "grade": "Raw",
+   "price": "$750",
+   "url": "https://www.ebay.com/itm/860254578820",
+   "at": 1797911795
+  },
   {
    "id": "801070194054",
    "name": "Chained Soldier Kyouka Uzen Signature",
@@ -312,14 +320,6 @@
    "price": "$3,505.78",
    "url": "https://www.ebay.com/itm/820499995679",
    "at": 1797665537
-  },
-  {
-   "id": "117574421072",
-   "name": "Yuji Itadori",
-   "grade": "PSA 10",
-   "price": "$3,000",
-   "url": "https://www.ebay.com/itm/117574421072",
-   "at": 1797662657
   }
  ]
 }
