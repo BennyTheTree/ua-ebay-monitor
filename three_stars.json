@@ -1,6 +1,30 @@
 {
- "updated": 1797945629,
+ "updated": 1797946453,
  "items": [
+  {
+   "id": "377755629819",
+   "name": "Ultimate Madoka Puella Magi Magica",
+   "grade": "Raw",
+   "price": "$1,334.74",
+   "url": "https://www.ebay.com/itm/377755629819",
+   "at": 1797946453
+  },
+  {
+   "id": "377755628579",
+   "name": "Near",
+   "grade": "Raw",
+   "price": "$469.17",
+   "url": "https://www.ebay.com/itm/377755628579",
+   "at": 1797946453
+  },
+  {
+   "id": "377755628232",
+   "name": "Steins Gate Shiina Mayuri",
+   "grade": "Raw",
+   "price": "$684.74",
+   "url": "https://www.ebay.com/itm/377755628232",
+   "at": 1797946453
+  },
   {
    "id": "860255934573",
    "name": "Kamen Rider Zero-Two IS",
@@ -296,30 +320,6 @@
    "price": "$554.09",
    "url": "https://www.ebay.com/itm/377747436197",
    "at": 1797690738
-  },
-  {
-   "id": "377747436204",
-   "name": "Mikumo Guinnemer",
-   "grade": "Raw",
-   "price": "$521.43",
-   "url": "https://www.ebay.com/itm/377747436204",
-   "at": 1797690738
-  },
-  {
-   "id": "377747435912",
-   "name": "Kuchiki Rukia",
-   "grade": "Raw",
-   "price": "$1,468.65",
-   "url": "https://www.ebay.com/itm/377747435912",
-   "at": 1797690738
-  },
-  {
-   "id": "801060284470",
-   "name": "Gurren Lagann Nia Signature",
-   "grade": "PSA 10",
-   "price": "$1,087.98",
-   "url": "https://www.ebay.com/itm/801060284470",
-   "at": 1797677897
   }
  ]
 }
