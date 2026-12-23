@@ -1,6 +1,14 @@
 {
- "updated": 1798003215,
+ "updated": 1798013658,
  "items": [
+  {
+   "id": "377757801280",
+   "name": "Makima",
+   "grade": "Raw",
+   "price": "$1,106",
+   "url": "https://www.ebay.com/itm/377757801280",
+   "at": 1798013658
+  },
   {
    "id": "801074138482",
    "name": "Levi Signed",
@@ -312,14 +320,6 @@
    "price": "$30,000",
    "url": "https://www.ebay.com/itm/327517805804",
    "at": 1797791173
-  },
-  {
-   "id": "407446274859",
-   "name": "Hisoka",
-   "grade": "Raw",
-   "price": "$999",
-   "url": "https://www.ebay.com/itm/407446274859",
-   "at": 1797789616
   }
  ]
 }
