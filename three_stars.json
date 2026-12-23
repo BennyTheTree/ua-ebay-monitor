@@ -1,6 +1,14 @@
 {
- "updated": 1797997932,
+ "updated": 1797999620,
  "items": [
+  {
+   "id": "801073996107",
+   "name": "Asuna Signature",
+   "grade": "PSA 10",
+   "price": "$2,433",
+   "url": "https://www.ebay.com/itm/801073996107",
+   "at": 1797999620
+  },
   {
    "id": "801073924333",
    "name": "Asuna Signature",
@@ -312,14 +320,6 @@
    "price": "$1,500",
    "url": "https://www.ebay.com/itm/920274812932",
    "at": 1797740066
-  },
-  {
-   "id": "960332013288",
-   "name": "Reze Signature",
-   "grade": "PSA 10",
-   "price": "$3,427.41",
-   "url": "https://www.ebay.com/itm/960332013288",
-   "at": 1797738752
   }
  ]
 }
