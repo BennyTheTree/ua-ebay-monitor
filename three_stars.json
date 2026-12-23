@@ -1,6 +1,14 @@
 {
- "updated": 1797999620,
+ "updated": 1798002493,
  "items": [
+  {
+   "id": "801074105399",
+   "name": "EVA-01 Pseudo DMS Serialized",
+   "grade": "Graded",
+   "price": "$2,800",
+   "url": "https://www.ebay.com/itm/801074105399",
+   "at": 1798002493
+  },
   {
    "id": "801073996107",
    "name": "Asuna Signature",
@@ -312,14 +320,6 @@
    "price": "$1,150",
    "url": "https://www.ebay.com/itm/801057887331",
    "at": 1797745214
-  },
-  {
-   "id": "920274812932",
-   "name": "Gon Freecss",
-   "grade": "Raw",
-   "price": "$1,500",
-   "url": "https://www.ebay.com/itm/920274812932",
-   "at": 1797740066
   }
  ]
 }
