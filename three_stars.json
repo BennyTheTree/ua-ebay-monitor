@@ -1,6 +1,14 @@
 {
- "updated": 1798024215,
+ "updated": 1798028656,
  "items": [
+  {
+   "id": "307349626865",
+   "name": "Hitagi Senjougahara Signed",
+   "grade": "PSA 10",
+   "price": "$1,460.67",
+   "url": "https://www.ebay.com/itm/307349626865",
+   "at": 1798028656
+  },
   {
    "id": "860258832376",
    "name": "Asuna Signature",
@@ -311,14 +319,6 @@
    "grade": "Raw",
    "price": "$627.46",
    "url": "https://www.ebay.com/itm/880221409994",
-   "at": 1797800790
-  },
-  {
-   "id": "880221435380",
-   "name": "Lavi",
-   "grade": "Raw",
-   "price": "$637.36",
-   "url": "https://www.ebay.com/itm/880221435380",
    "at": 1797800790
   }
  ]
