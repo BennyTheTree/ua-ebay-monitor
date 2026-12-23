@@ -1,6 +1,14 @@
 {
- "updated": 1798045820,
+ "updated": 1798050256,
  "items": [
+  {
+   "id": "168944838214",
+   "name": "Cha Hae-in",
+   "grade": "Raw",
+   "price": "$2,000",
+   "url": "https://www.ebay.com/itm/168944838214",
+   "at": 1798050256
+  },
   {
    "id": "237270077858",
    "name": "EX Sukuna Serialized",
@@ -312,14 +320,6 @@
    "price": "$2,000",
    "url": "https://www.ebay.com/itm/366896152921",
    "at": 1797831615
-  },
-  {
-   "id": "336952977329",
-   "name": "Chihiro Rokuhira",
-   "grade": "PSA 10",
-   "price": "$13,300",
-   "url": "https://www.ebay.com/itm/336952977329",
-   "at": 1797831275
   }
  ]
 }
