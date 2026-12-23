@@ -1,6 +1,14 @@
 {
- "updated": 1798013658,
+ "updated": 1798024215,
  "items": [
+  {
+   "id": "860258832376",
+   "name": "Asuna Signature",
+   "grade": "PSA 10",
+   "price": "$3,316.98",
+   "url": "https://www.ebay.com/itm/860258832376",
+   "at": 1798024215
+  },
   {
    "id": "377757801280",
    "name": "Makima",
@@ -312,14 +320,6 @@
    "price": "$637.36",
    "url": "https://www.ebay.com/itm/880221435380",
    "at": 1797800790
-  },
-  {
-   "id": "327517805804",
-   "name": "Chihiro Rokuhira Serialized Serial 100/100",
-   "grade": "BGS 9",
-   "price": "$30,000",
-   "url": "https://www.ebay.com/itm/327517805804",
-   "at": 1797791173
   }
  ]
 }
