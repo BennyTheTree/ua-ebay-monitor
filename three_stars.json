@@ -1,6 +1,14 @@
 {
- "updated": 1798041379,
+ "updated": 1798042579,
  "items": [
+  {
+   "id": "206787118292",
+   "name": "Gurren Lagann Yoko Signature",
+   "grade": "Raw",
+   "price": "$838.84",
+   "url": "https://www.ebay.com/itm/206787118292",
+   "at": 1798042579
+  },
   {
    "id": "860259477052",
    "name": "Uryu Ishida",
@@ -312,14 +320,6 @@
    "price": "$1,500",
    "url": "https://www.ebay.com/itm/860251026457",
    "at": 1797820335
-  },
-  {
-   "id": "880224209725",
-   "name": "Izuku Midoriya Yellow",
-   "grade": "Raw",
-   "price": "$2,500",
-   "url": "https://www.ebay.com/itm/880224209725",
-   "at": 1797816016
   }
  ]
 }
