@@ -1,6 +1,14 @@
 {
- "updated": 1798117334,
+ "updated": 1798124058,
  "items": [
+  {
+   "id": "860258297302",
+   "name": "Silence Suzuka Sign",
+   "grade": "Raw",
+   "price": "$549.99",
+   "url": "https://www.ebay.com/itm/860258297302",
+   "at": 1798124058
+  },
   {
    "id": "407451627583",
    "name": "Taro Sakamoto Signature",
@@ -312,14 +320,6 @@
    "price": "$1,061.25",
    "url": "https://www.ebay.com/itm/840240580087",
    "at": 1797908775
-  },
-  {
-   "id": "287810698298",
-   "name": "Uryu Ishida",
-   "grade": "Raw",
-   "price": "$800",
-   "url": "https://www.ebay.com/itm/287810698298",
-   "at": 1797891855
   }
  ]
 }
