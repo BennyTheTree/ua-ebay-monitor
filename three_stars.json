@@ -1,6 +1,14 @@
 {
- "updated": 1798083614,
+ "updated": 1798087215,
  "items": [
+  {
+   "id": "801077402384",
+   "name": "Rem Signature",
+   "grade": "Raw",
+   "price": "$1,298.98",
+   "url": "https://www.ebay.com/itm/801077402384",
+   "at": 1798087215
+  },
   {
    "id": "801077265714",
    "name": "Rem Signature",
@@ -312,14 +320,6 @@
    "price": "$602.99",
    "url": "https://www.ebay.com/itm/147738528383",
    "at": 1797859456
-  },
-  {
-   "id": "147738528379",
-   "name": "Lavi",
-   "grade": "Raw",
-   "price": "$655.99",
-   "url": "https://www.ebay.com/itm/147738528379",
-   "at": 1797859094
   }
  ]
 }
