@@ -1,6 +1,30 @@
 {
- "updated": 1798142774,
+ "updated": 1798157418,
  "items": [
+  {
+   "id": "407455205899",
+   "name": "Devil Homura Signature",
+   "grade": "PSA 10",
+   "price": "$1,499",
+   "url": "https://www.ebay.com/itm/407455205899",
+   "at": 1798157418
+  },
+  {
+   "id": "407455206929",
+   "name": "Modernia Signed",
+   "grade": "PSA 10",
+   "price": "$1,239",
+   "url": "https://www.ebay.com/itm/407455206929",
+   "at": 1798157418
+  },
+  {
+   "id": "147742977025",
+   "name": "BT TKG Ken Kaneki",
+   "grade": "PSA 10",
+   "price": "$3,000",
+   "url": "https://www.ebay.com/itm/147742977025",
+   "at": 1798157418
+  },
   {
    "id": "307351626616",
    "name": "AUTO8 Ichigo Kurosaki Masakazu Morita BLC-041",
@@ -296,30 +320,6 @@
    "price": "$800",
    "url": "https://www.ebay.com/itm/801070345949",
    "at": 1797914550
-  },
-  {
-   "id": "860254578820",
-   "name": "Uryu Ishida",
-   "grade": "Raw",
-   "price": "$750",
-   "url": "https://www.ebay.com/itm/860254578820",
-   "at": 1797911795
-  },
-  {
-   "id": "801070194054",
-   "name": "Chained Soldier Kyouka Uzen Signature",
-   "grade": "PSA 10",
-   "price": "$2,279.98",
-   "url": "https://www.ebay.com/itm/801070194054",
-   "at": 1797910338
-  },
-  {
-   "id": "840240580832",
-   "name": "Special Week",
-   "grade": "Raw",
-   "price": "$605.43",
-   "url": "https://www.ebay.com/itm/840240580832",
-   "at": 1797909019
   }
  ]
 }
