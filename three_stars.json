@@ -1,6 +1,14 @@
 {
- "updated": 1798166894,
+ "updated": 1798167372,
  "items": [
+  {
+   "id": "960348542462",
+   "name": "Uryu Ishida Signature",
+   "grade": "PSA 10",
+   "price": "$1,355.16",
+   "url": "https://www.ebay.com/itm/960348542462",
+   "at": 1798167372
+  },
   {
    "id": "960348531648",
    "name": "Rem Signature",
@@ -312,14 +320,6 @@
    "price": "$2,995.37",
    "url": "https://www.ebay.com/itm/801071852998",
    "at": 1797945268
-  },
-  {
-   "id": "880227852531",
-   "name": "Saitama Signature",
-   "grade": "PSA 9",
-   "price": "$799.99",
-   "url": "https://www.ebay.com/itm/880227852531",
-   "at": 1797939975
   }
  ]
 }
