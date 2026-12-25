@@ -1,6 +1,14 @@
 {
- "updated": 1798167494,
+ "updated": 1798168215,
  "items": [
+  {
+   "id": "128268875520",
+   "name": "Monogatari Shinobu Oshino Dual Signed",
+   "grade": "Raw",
+   "price": "$455.55",
+   "url": "https://www.ebay.com/itm/128268875520",
+   "at": 1798168215
+  },
   {
    "id": "960348543439",
    "name": "Mano Sakuragi",
@@ -312,14 +320,6 @@
    "price": "$684.74",
    "url": "https://www.ebay.com/itm/377755628232",
    "at": 1797946453
-  },
-  {
-   "id": "860255934573",
-   "name": "Kamen Rider Zero-Two IS",
-   "grade": "PSA 10",
-   "price": "$3,190.48",
-   "url": "https://www.ebay.com/itm/860255934573",
-   "at": 1797945629
   }
  ]
 }
