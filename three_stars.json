@@ -1,6 +1,14 @@
 {
- "updated": 1798167372,
+ "updated": 1798167494,
  "items": [
+  {
+   "id": "960348543439",
+   "name": "Mano Sakuragi",
+   "grade": "PSA 10",
+   "price": "$207.46",
+   "url": "https://www.ebay.com/itm/960348543439",
+   "at": 1798167494
+  },
   {
    "id": "960348542462",
    "name": "Uryu Ishida Signature",
@@ -312,14 +320,6 @@
    "price": "$3,190.48",
    "url": "https://www.ebay.com/itm/860255934573",
    "at": 1797945629
-  },
-  {
-   "id": "801071852998",
-   "name": "Levi",
-   "grade": "PSA 10",
-   "price": "$2,995.37",
-   "url": "https://www.ebay.com/itm/801071852998",
-   "at": 1797945268
   }
  ]
 }
