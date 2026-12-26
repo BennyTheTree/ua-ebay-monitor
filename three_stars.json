@@ -1,6 +1,62 @@
 {
- "updated": 1798276949,
+ "updated": 1798277051,
  "items": [
+  {
+   "id": "920294304500",
+   "name": "Emilia Signed",
+   "grade": "Raw",
+   "price": "$395.33",
+   "url": "https://www.ebay.com/itm/920294304500",
+   "at": 1798277051
+  },
+  {
+   "id": "920294304483",
+   "name": "Special Week Signature",
+   "grade": "Raw",
+   "price": "$411.80",
+   "url": "https://www.ebay.com/itm/920294304483",
+   "at": 1798277051
+  },
+  {
+   "id": "920294304485",
+   "name": "Taro Sakamoto Signature",
+   "grade": "Raw",
+   "price": "$343.17",
+   "url": "https://www.ebay.com/itm/920294304485",
+   "at": 1798277051
+  },
+  {
+   "id": "920294304487",
+   "name": "Akuma Homura Signature",
+   "grade": "Raw",
+   "price": "$432.39",
+   "url": "https://www.ebay.com/itm/920294304487",
+   "at": 1798277051
+  },
+  {
+   "id": "920294304496",
+   "name": "Devil Homura Signed",
+   "grade": "Raw",
+   "price": "$370.62",
+   "url": "https://www.ebay.com/itm/920294304496",
+   "at": 1798277051
+  },
+  {
+   "id": "920294304501",
+   "name": "Cinderella Rin IMC1-043",
+   "grade": "Raw",
+   "price": "$358.27",
+   "url": "https://www.ebay.com/itm/920294304501",
+   "at": 1798277051
+  },
+  {
+   "id": "920294304502",
+   "name": "Bakemonogatari Tsubasa Hanekawa Signature",
+   "grade": "Raw",
+   "price": "$345.91",
+   "url": "https://www.ebay.com/itm/920294304502",
+   "at": 1798277051
+  },
   {
    "id": "920294304490",
    "name": "Tengen Toppa Gurren Lagann Yoko Signed",
@@ -264,62 +320,6 @@
    "price": "$942.99",
    "url": "https://www.ebay.com/itm/920294037820",
    "at": 1798269133
-  },
-  {
-   "id": "820526972789",
-   "name": "Ultimate Madoka",
-   "grade": "PSA 10",
-   "price": "$3,153.74",
-   "url": "https://www.ebay.com/itm/820526972789",
-   "at": 1798268914
-  },
-  {
-   "id": "820526972494",
-   "name": "Freyja Wion Macross",
-   "grade": "PSA 10",
-   "price": "$2,727.23",
-   "url": "https://www.ebay.com/itm/820526972494",
-   "at": 1798268914
-  },
-  {
-   "id": "920294031231",
-   "name": "Mikari",
-   "grade": "Raw",
-   "price": "$884.99",
-   "url": "https://www.ebay.com/itm/920294031231",
-   "at": 1798268914
-  },
-  {
-   "id": "920294031233",
-   "name": "Alpha",
-   "grade": "Raw",
-   "price": "$1,195.99",
-   "url": "https://www.ebay.com/itm/920294031233",
-   "at": 1798268914
-  },
-  {
-   "id": "920294031234",
-   "name": "Shadow",
-   "grade": "Raw",
-   "price": "$1,334.99",
-   "url": "https://www.ebay.com/itm/920294031234",
-   "at": 1798268914
-  },
-  {
-   "id": "920294031263",
-   "name": "Makima",
-   "grade": "Raw",
-   "price": "$1,731.99",
-   "url": "https://www.ebay.com/itm/920294031263",
-   "at": 1798268914
-  },
-  {
-   "id": "920294031191",
-   "name": "Shadow",
-   "grade": "Raw",
-   "price": "$1,087.99",
-   "url": "https://www.ebay.com/itm/920294031191",
-   "at": 1798268914
   }
  ]
 }
