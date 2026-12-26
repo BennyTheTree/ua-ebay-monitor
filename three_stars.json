@@ -1,6 +1,22 @@
 {
- "updated": 1798304418,
+ "updated": 1798315931,
  "items": [
+  {
+   "id": "820528845476",
+   "name": "Re Zero",
+   "grade": "PSA 10",
+   "price": "$2,058.65",
+   "url": "https://www.ebay.com/itm/820528845476",
+   "at": 1798315931
+  },
+  {
+   "id": "820528845368",
+   "name": "Macross",
+   "grade": "PSA 10",
+   "price": "$2,502.42",
+   "url": "https://www.ebay.com/itm/820528845368",
+   "at": 1798315931
+  },
   {
    "id": "820528354336",
    "name": "Modernia",
@@ -304,22 +320,6 @@
    "price": "$520.99",
    "url": "https://www.ebay.com/itm/920295004072",
    "at": 1798298065
-  },
-  {
-   "id": "920295004068",
-   "name": "Special Week Signature 2",
-   "grade": "Raw",
-   "price": "$668.99",
-   "url": "https://www.ebay.com/itm/920295004068",
-   "at": 1798297947
-  },
-  {
-   "id": "920295004060",
-   "name": "Shibuya Rin IMC1-043",
-   "grade": "Raw",
-   "price": "$583.99",
-   "url": "https://www.ebay.com/itm/920295004060",
-   "at": 1798297947
   }
  ]
 }
