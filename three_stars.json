@@ -1,6 +1,14 @@
 {
- "updated": 1798315931,
+ "updated": 1798319414,
  "items": [
+  {
+   "id": "147745205932",
+   "name": "Ultimate",
+   "grade": "Raw",
+   "price": "$1,176.08",
+   "url": "https://www.ebay.com/itm/147745205932",
+   "at": 1798319414
+  },
   {
    "id": "820528845476",
    "name": "Re Zero",
@@ -311,14 +319,6 @@
    "grade": "Raw",
    "price": "$593.99",
    "url": "https://www.ebay.com/itm/920295004061",
-   "at": 1798298065
-  },
-  {
-   "id": "920295004072",
-   "name": "Uryu Ishida Signature",
-   "grade": "Raw",
-   "price": "$520.99",
-   "url": "https://www.ebay.com/itm/920295004072",
    "at": 1798298065
   }
  ]
