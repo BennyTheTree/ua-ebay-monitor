@@ -1,6 +1,22 @@
 {
- "updated": 1798297817,
+ "updated": 1798297947,
  "items": [
+  {
+   "id": "920295004068",
+   "name": "Special Week Signature 2",
+   "grade": "Raw",
+   "price": "$668.99",
+   "url": "https://www.ebay.com/itm/920295004068",
+   "at": 1798297947
+  },
+  {
+   "id": "920295004060",
+   "name": "Shibuya Rin IMC1-043",
+   "grade": "Raw",
+   "price": "$583.99",
+   "url": "https://www.ebay.com/itm/920295004060",
+   "at": 1798297947
+  },
   {
    "id": "920295001289",
    "name": "Emilia Single",
@@ -303,22 +319,6 @@
    "grade": "Raw",
    "price": "$246.09",
    "url": "https://www.ebay.com/itm/920294406532",
-   "at": 1798280656
-  },
-  {
-   "id": "920294406538",
-   "name": "Monogatari Shinobu Oshino Koyomi Araragi",
-   "grade": "Raw",
-   "price": "$226.49",
-   "url": "https://www.ebay.com/itm/920294406538",
-   "at": 1798280656
-  },
-  {
-   "id": "920294406541",
-   "name": "Ranka Lee",
-   "grade": "Raw",
-   "price": "$247.08",
-   "url": "https://www.ebay.com/itm/920294406541",
    "at": 1798280656
   }
  ]
