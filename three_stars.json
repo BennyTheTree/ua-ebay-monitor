@@ -1,6 +1,14 @@
 {
- "updated": 1798292914,
+ "updated": 1798295536,
  "items": [
+  {
+   "id": "407458045018",
+   "name": "Rem Signature",
+   "grade": "Raw",
+   "price": "$1,398.95",
+   "url": "https://www.ebay.com/itm/407458045018",
+   "at": 1798295536
+  },
   {
    "id": "407458043887",
    "name": "Hisoka",
@@ -311,14 +319,6 @@
    "grade": "Raw",
    "price": "$343.17",
    "url": "https://www.ebay.com/itm/920294304485",
-   "at": 1798277051
-  },
-  {
-   "id": "920294304487",
-   "name": "Akuma Homura Signature",
-   "grade": "Raw",
-   "price": "$432.39",
-   "url": "https://www.ebay.com/itm/920294304487",
    "at": 1798277051
   }
  ]
