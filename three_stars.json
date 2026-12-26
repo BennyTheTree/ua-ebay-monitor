@@ -1,6 +1,14 @@
 {
- "updated": 1798269133,
+ "updated": 1798272853,
  "items": [
+  {
+   "id": "820527109940",
+   "name": "Re Zero",
+   "grade": "PSA 10",
+   "price": "$3,373.29",
+   "url": "https://www.ebay.com/itm/820527109940",
+   "at": 1798272853
+  },
   {
    "id": "920294037819",
    "name": "Mayuri Shiina Steins Gate STG1-017",
@@ -312,14 +320,6 @@
    "price": "$1,943",
    "url": "https://www.ebay.com/itm/801077406197",
    "at": 1798087334
-  },
-  {
-   "id": "801077402384",
-   "name": "Rem Signature",
-   "grade": "Raw",
-   "price": "$1,298.98",
-   "url": "https://www.ebay.com/itm/801077402384",
-   "at": 1798087215
   }
  ]
 }
