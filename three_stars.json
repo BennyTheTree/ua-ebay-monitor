@@ -1,6 +1,38 @@
 {
- "updated": 1798280656,
+ "updated": 1798287616,
  "items": [
+  {
+   "id": "227678679259",
+   "name": "Unit 01 Pseudo Sync",
+   "grade": "Raw",
+   "price": "$357.68",
+   "url": "https://www.ebay.com/itm/227678679259",
+   "at": 1798287616
+  },
+  {
+   "id": "227678679283",
+   "name": "Hanahana Saki",
+   "grade": "Raw",
+   "price": "$346.64",
+   "url": "https://www.ebay.com/itm/227678679283",
+   "at": 1798287616
+  },
+  {
+   "id": "820527725022",
+   "name": "Tengen Toppa Gurren Lagann Yoko Signature",
+   "grade": "Raw",
+   "price": "$675.33",
+   "url": "https://www.ebay.com/itm/820527725022",
+   "at": 1798287616
+  },
+  {
+   "id": "820527723666",
+   "name": "Pretty Derby Tokai Teio Signature",
+   "grade": "Raw",
+   "price": "$739.39",
+   "url": "https://www.ebay.com/itm/820527723666",
+   "at": 1798287616
+  },
   {
    "id": "920294406530",
    "name": "Kinnikuman Signed",
@@ -287,38 +319,6 @@
    "grade": "Raw",
    "price": "$363.75",
    "url": "https://www.ebay.com/itm/920294287288",
-   "at": 1798276575
-  },
-  {
-   "id": "920294287152",
-   "name": "Emilia Single",
-   "grade": "Raw",
-   "price": "$406.45",
-   "url": "https://www.ebay.com/itm/920294287152",
-   "at": 1798276575
-  },
-  {
-   "id": "920294287155",
-   "name": "Demon Homura",
-   "grade": "Raw",
-   "price": "$463.28",
-   "url": "https://www.ebay.com/itm/920294287155",
-   "at": 1798276575
-  },
-  {
-   "id": "920294287239",
-   "name": "Freya Wion",
-   "grade": "Raw",
-   "price": "$411.80",
-   "url": "https://www.ebay.com/itm/920294287239",
-   "at": 1798276575
-  },
-  {
-   "id": "920294287241",
-   "name": "Tokai Teio",
-   "grade": "Raw",
-   "price": "$463.28",
-   "url": "https://www.ebay.com/itm/920294287241",
    "at": 1798276575
   }
  ]
