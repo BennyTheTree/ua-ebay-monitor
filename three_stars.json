@@ -1,6 +1,14 @@
 {
- "updated": 1798319414,
+ "updated": 1798339950,
  "items": [
+  {
+   "id": "128271767399",
+   "name": "Rin Shibuya",
+   "grade": "Raw",
+   "price": "$438.28",
+   "url": "https://www.ebay.com/itm/128271767399",
+   "at": 1798339950
+  },
   {
    "id": "147745205932",
    "name": "Ultimate",
@@ -311,14 +319,6 @@
    "grade": "Raw",
    "price": "$603.99",
    "url": "https://www.ebay.com/itm/920295004059",
-   "at": 1798298065
-  },
-  {
-   "id": "920295004061",
-   "name": "Yoko Signed Tengen Toppa Gurren Lagann",
-   "grade": "Raw",
-   "price": "$593.99",
-   "url": "https://www.ebay.com/itm/920295004061",
    "at": 1798298065
   }
  ]
