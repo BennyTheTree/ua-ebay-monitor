@@ -1,6 +1,14 @@
 {
- "updated": 1798339950,
+ "updated": 1798371017,
  "items": [
+  {
+   "id": "287819464265",
+   "name": "Mikasa",
+   "grade": "Raw",
+   "price": "$500",
+   "url": "https://www.ebay.com/itm/287819464265",
+   "at": 1798371017
+  },
   {
    "id": "128271767399",
    "name": "Rin Shibuya",
@@ -311,14 +319,6 @@
    "grade": "Raw",
    "price": "$701.99",
    "url": "https://www.ebay.com/itm/920295004051",
-   "at": 1798298065
-  },
-  {
-   "id": "920295004059",
-   "name": "Devil Homura Signed",
-   "grade": "Raw",
-   "price": "$603.99",
-   "url": "https://www.ebay.com/itm/920295004059",
    "at": 1798298065
   }
  ]
