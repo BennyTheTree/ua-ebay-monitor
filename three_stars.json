@@ -1,6 +1,14 @@
 {
- "updated": 1798390819,
+ "updated": 1798395135,
  "items": [
+  {
+   "id": "237279848150",
+   "name": "King Halo",
+   "grade": "Raw",
+   "price": "$119.99",
+   "url": "https://www.ebay.com/itm/237279848150",
+   "at": 1798395135
+  },
   {
    "id": "820532179271",
    "name": "Reze Signed",
@@ -312,14 +320,6 @@
    "price": "$476.99",
    "url": "https://www.ebay.com/itm/920295024657",
    "at": 1798298781
-  },
-  {
-   "id": "920295004082",
-   "name": "Emilia Signed",
-   "grade": "Raw",
-   "price": "$642.99",
-   "url": "https://www.ebay.com/itm/920295004082",
-   "at": 1798298065
   }
  ]
 }
