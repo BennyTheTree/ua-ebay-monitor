@@ -1,6 +1,14 @@
 {
- "updated": 1798404014,
+ "updated": 1798421292,
  "items": [
+  {
+   "id": "117584535913",
+   "name": "Htr Gon Freecss",
+   "grade": "PSA 10",
+   "price": "$4,250",
+   "url": "https://www.ebay.com/itm/117584535913",
+   "at": 1798421292
+  },
   {
    "id": "801089782812",
    "name": "EVA-01 Pseudo DMS Serialized",
@@ -311,14 +319,6 @@
    "grade": "Raw",
    "price": "$397.99",
    "url": "https://www.ebay.com/itm/920295024849",
-   "at": 1798298781
-  },
-  {
-   "id": "920295024746",
-   "name": "SHY Single",
-   "grade": "Raw",
-   "price": "$505.99",
-   "url": "https://www.ebay.com/itm/920295024746",
    "at": 1798298781
   }
  ]
