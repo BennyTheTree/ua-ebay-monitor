@@ -1,6 +1,14 @@
 {
- "updated": 1798487776,
+ "updated": 1798504219,
  "items": [
+  {
+   "id": "128274902822",
+   "name": "Yuji Itadori",
+   "grade": "Raw",
+   "price": "$1,249",
+   "url": "https://www.ebay.com/itm/128274902822",
+   "at": 1798504219
+  },
   {
    "id": "900205045211",
    "name": "Levi Signature",
@@ -311,14 +319,6 @@
    "grade": "Raw",
    "price": "$342.99",
    "url": "https://www.ebay.com/itm/920295024616",
-   "at": 1798299030
-  },
-  {
-   "id": "920295024637",
-   "name": "Haruka Sakura Wind Breaker",
-   "grade": "Raw",
-   "price": "$440.99",
-   "url": "https://www.ebay.com/itm/920295024637",
    "at": 1798299030
   }
  ]
