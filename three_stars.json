@@ -1,6 +1,14 @@
 {
- "updated": 1798521617,
+ "updated": 1798556535,
  "items": [
+  {
+   "id": "407464138862",
+   "name": "Rem",
+   "grade": "Raw",
+   "price": "$1,753.95",
+   "url": "https://www.ebay.com/itm/407464138862",
+   "at": 1798556535
+  },
   {
    "id": "960362434257",
    "name": "Blood War Ichigo Kurosaki",
@@ -311,14 +319,6 @@
    "grade": "Raw",
    "price": "$449.99",
    "url": "https://www.ebay.com/itm/920295024768",
-   "at": 1798299030
-  },
-  {
-   "id": "920295024790",
-   "name": "Special Week Signature",
-   "grade": "Raw",
-   "price": "$446.99",
-   "url": "https://www.ebay.com/itm/920295024790",
    "at": 1798299030
   }
  ]
