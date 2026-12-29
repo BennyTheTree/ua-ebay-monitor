@@ -1,6 +1,14 @@
 {
- "updated": 1798506134,
+ "updated": 1798521617,
  "items": [
+  {
+   "id": "960362434257",
+   "name": "Blood War Ichigo Kurosaki",
+   "grade": "TAG 10",
+   "price": "$3,250",
+   "url": "https://www.ebay.com/itm/960362434257",
+   "at": 1798521617
+  },
   {
    "id": "138036288206",
    "name": "Makima Signature",
@@ -311,14 +319,6 @@
    "grade": "Raw",
    "price": "$446.99",
    "url": "https://www.ebay.com/itm/920295024790",
-   "at": 1798299030
-  },
-  {
-   "id": "920295024555",
-   "name": "Rimuru Signature",
-   "grade": "Raw",
-   "price": "$446.99",
-   "url": "https://www.ebay.com/itm/920295024555",
    "at": 1798299030
   }
  ]
