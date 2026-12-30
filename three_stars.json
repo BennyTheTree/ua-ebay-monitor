@@ -1,6 +1,14 @@
 {
- "updated": 1798592420,
+ "updated": 1798596373,
  "items": [
+  {
+   "id": "801097694960",
+   "name": "Cha Hae-in Signed",
+   "grade": "Raw",
+   "price": "$1,900",
+   "url": "https://www.ebay.com/itm/801097694960",
+   "at": 1798596373
+  },
   {
    "id": "138038803572",
    "name": "Yoko Signature Gurren Lagann",
@@ -311,14 +319,6 @@
    "grade": "Raw",
    "price": "$342.99",
    "url": "https://www.ebay.com/itm/920295028551",
-   "at": 1798299030
-  },
-  {
-   "id": "920295028562",
-   "name": "Nia Tengen Toppa Gurren Lagann",
-   "grade": "Raw",
-   "price": "$368.99",
-   "url": "https://www.ebay.com/itm/920295028562",
    "at": 1798299030
   }
  ]
