@@ -1,6 +1,22 @@
 {
- "updated": 1798614018,
+ "updated": 1798619534,
  "items": [
+  {
+   "id": "840261541582",
+   "name": "Magia Exedra Devil Homura",
+   "grade": "Raw",
+   "price": "$593.74",
+   "url": "https://www.ebay.com/itm/840261541582",
+   "at": 1798619534
+  },
+  {
+   "id": "840261541482",
+   "name": "Magia Exedra Ultimate Madoka",
+   "grade": "Raw",
+   "price": "$1,879.39",
+   "url": "https://www.ebay.com/itm/840261541482",
+   "at": 1798619534
+  },
   {
    "id": "801098465976",
    "name": "Rem Signature",
@@ -303,22 +319,6 @@
    "grade": "Raw",
    "price": "$456.99",
    "url": "https://www.ebay.com/itm/920295028488",
-   "at": 1798299030
-  },
-  {
-   "id": "920295028489",
-   "name": "Blue Archive Mika Seien",
-   "grade": "Raw",
-   "price": "$466.99",
-   "url": "https://www.ebay.com/itm/920295028489",
-   "at": 1798299030
-  },
-  {
-   "id": "920295028491",
-   "name": "Kinnikuman",
-   "grade": "Raw",
-   "price": "$342.99",
-   "url": "https://www.ebay.com/itm/920295028491",
    "at": 1798299030
   }
  ]
