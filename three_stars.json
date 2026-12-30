@@ -1,6 +1,22 @@
 {
- "updated": 1798588467,
+ "updated": 1798592420,
  "items": [
+  {
+   "id": "138038803572",
+   "name": "Yoko Signature Gurren Lagann",
+   "grade": "PSA 10",
+   "price": "$1,563.80",
+   "url": "https://www.ebay.com/itm/138038803572",
+   "at": 1798592420
+  },
+  {
+   "id": "138038881010",
+   "name": "Sung Jinwoo Signature",
+   "grade": "Raw",
+   "price": "$2,115.90",
+   "url": "https://www.ebay.com/itm/138038881010",
+   "at": 1798592420
+  },
   {
    "id": "287823961775",
    "name": "Mikasa Ackerman Autograph",
@@ -303,22 +319,6 @@
    "grade": "Raw",
    "price": "$368.99",
    "url": "https://www.ebay.com/itm/920295028562",
-   "at": 1798299030
-  },
-  {
-   "id": "920295028571",
-   "name": "Monogatari Shinobu Oshino Koyomi Araragi Sign",
-   "grade": "Raw",
-   "price": "$342.99",
-   "url": "https://www.ebay.com/itm/920295028571",
-   "at": 1798299030
-  },
-  {
-   "id": "920295024698",
-   "name": "Gamera Green",
-   "grade": "Raw",
-   "price": "$450.99",
-   "url": "https://www.ebay.com/itm/920295024698",
    "at": 1798299030
   }
  ]
