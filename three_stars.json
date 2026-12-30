@@ -1,6 +1,14 @@
 {
- "updated": 1798600936,
+ "updated": 1798605854,
  "items": [
+  {
+   "id": "820542396956",
+   "name": "Gon Freecss Grail",
+   "grade": "Raw",
+   "price": "$1,400",
+   "url": "https://www.ebay.com/itm/820542396956",
+   "at": 1798605854
+  },
   {
    "id": "366912101149",
    "name": "BT OPM Saitama Signature",
@@ -311,14 +319,6 @@
    "grade": "Raw",
    "price": "$456.99",
    "url": "https://www.ebay.com/itm/920295028535",
-   "at": 1798299030
-  },
-  {
-   "id": "920295028548",
-   "name": "Monogatari Shinobu Oshino & Koyomi Araragi",
-   "grade": "Raw",
-   "price": "$387.99",
-   "url": "https://www.ebay.com/itm/920295028548",
    "at": 1798299030
   }
  ]
