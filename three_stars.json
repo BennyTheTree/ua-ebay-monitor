@@ -1,6 +1,14 @@
 {
- "updated": 1798605854,
+ "updated": 1798610653,
  "items": [
+  {
+   "id": "407465356583",
+   "name": "Sylphiette",
+   "grade": "Raw",
+   "price": "$849.20",
+   "url": "https://www.ebay.com/itm/407465356583",
+   "at": 1798610653
+  },
   {
    "id": "820542396956",
    "name": "Gon Freecss Grail",
@@ -311,14 +319,6 @@
    "grade": "Raw",
    "price": "$396.99",
    "url": "https://www.ebay.com/itm/920295028510",
-   "at": 1798299030
-  },
-  {
-   "id": "920295028535",
-   "name": "Monogatari Series Shinobu Oshino",
-   "grade": "Raw",
-   "price": "$456.99",
-   "url": "https://www.ebay.com/itm/920295028535",
    "at": 1798299030
   }
  ]
