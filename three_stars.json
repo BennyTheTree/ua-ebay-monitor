@@ -1,6 +1,14 @@
 {
- "updated": 1798619534,
+ "updated": 1798633338,
  "items": [
+  {
+   "id": "820543551020",
+   "name": "BT REZ Rem Signature",
+   "grade": "PSA 10",
+   "price": "$3,393.99",
+   "url": "https://www.ebay.com/itm/820543551020",
+   "at": 1798633338
+  },
   {
    "id": "840261541582",
    "name": "Magia Exedra Devil Homura",
@@ -311,14 +319,6 @@
    "grade": "Raw",
    "price": "$426.99",
    "url": "https://www.ebay.com/itm/920295028564",
-   "at": 1798299030
-  },
-  {
-   "id": "920295028488",
-   "name": "Ranka Lee",
-   "grade": "Raw",
-   "price": "$456.99",
-   "url": "https://www.ebay.com/itm/920295028488",
    "at": 1798299030
   }
  ]
