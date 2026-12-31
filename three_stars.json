@@ -1,6 +1,14 @@
 {
- "updated": 1798695252,
+ "updated": 1798709655,
  "items": [
+  {
+   "id": "920311601918",
+   "name": "Kyouka Uzen Mss Chained Soldier Signature",
+   "grade": "PSA 10",
+   "price": "$2,274",
+   "url": "https://www.ebay.com/itm/920311601918",
+   "at": 1798709655
+  },
   {
    "id": "920311039861",
    "name": "Mikasa Ackerman",
@@ -312,14 +320,6 @@
    "price": "$1,953",
    "url": "https://www.ebay.com/itm/138034468523",
    "at": 1798386735
-  },
-  {
-   "id": "820531498499",
-   "name": "BT TRK Toriko",
-   "grade": "PSA 10",
-   "price": "$842.99",
-   "url": "https://www.ebay.com/itm/820531498499",
-   "at": 1798376536
   }
  ]
 }
