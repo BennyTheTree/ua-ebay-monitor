@@ -1,6 +1,14 @@
 {
- "updated": 1798689016,
+ "updated": 1798690594,
  "items": [
+  {
+   "id": "920310861986",
+   "name": "Toriko",
+   "grade": "PSA 10",
+   "price": "$691",
+   "url": "https://www.ebay.com/itm/920310861986",
+   "at": 1798690594
+  },
   {
    "id": "307361634251",
    "name": "Kgd Kingdom Signature Xin",
@@ -312,14 +320,6 @@
    "price": "$500",
    "url": "https://www.ebay.com/itm/287819464265",
    "at": 1798371017
-  },
-  {
-   "id": "128271767399",
-   "name": "Rin Shibuya",
-   "grade": "Raw",
-   "price": "$438.28",
-   "url": "https://www.ebay.com/itm/128271767399",
-   "at": 1798339950
   }
  ]
 }
