@@ -1,6 +1,14 @@
 {
- "updated": 1798712773,
+ "updated": 1798716852,
  "items": [
+  {
+   "id": "206802274337",
+   "name": "Gurren Lagann Nia Single",
+   "grade": "Raw",
+   "price": "$592.58",
+   "url": "https://www.ebay.com/itm/206802274337",
+   "at": 1798716852
+  },
   {
    "id": "407467992057",
    "name": "Kyouka Uzen Mss Chained Soldier Signature",
@@ -312,14 +320,6 @@
    "price": "$119.99",
    "url": "https://www.ebay.com/itm/237279848150",
    "at": 1798395135
-  },
-  {
-   "id": "820532179271",
-   "name": "Reze Signed",
-   "grade": "PSA 10",
-   "price": "$2,899.49",
-   "url": "https://www.ebay.com/itm/820532179271",
-   "at": 1798390819
   }
  ]
 }
