@@ -1,6 +1,14 @@
 {
- "updated": 1798740730,
+ "updated": 1798754651,
  "items": [
+  {
+   "id": "257926949046",
+   "name": "EX BLC Signature Uryu Ichigo SEQ",
+   "grade": "PSA 10",
+   "price": "$5,000",
+   "url": "https://www.ebay.com/itm/257926949046",
+   "at": 1798754651
+  },
   {
    "id": "407468710457",
    "name": "Mikasa Ackerman",
@@ -312,14 +320,6 @@
    "price": "$2,686.46",
    "url": "https://www.ebay.com/itm/138036287882",
    "at": 1798506017
-  },
-  {
-   "id": "128274902822",
-   "name": "Yuji Itadori",
-   "grade": "Raw",
-   "price": "$1,249",
-   "url": "https://www.ebay.com/itm/128274902822",
-   "at": 1798504219
   }
  ]
 }
