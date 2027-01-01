@@ -1,6 +1,14 @@
 {
- "updated": 1798828932,
+ "updated": 1798837572,
  "items": [
+  {
+   "id": "860284595923",
+   "name": "Sung Jinwoo SL-01-022",
+   "grade": "Raw",
+   "price": "$4,500",
+   "url": "https://www.ebay.com/itm/860284595923",
+   "at": 1798837572
+  },
   {
    "id": "366913865246",
    "name": "Roy Mustang Signature",
@@ -312,14 +320,6 @@
    "price": "$1,400",
    "url": "https://www.ebay.com/itm/820542396956",
    "at": 1798605854
-  },
-  {
-   "id": "366912101149",
-   "name": "BT OPM Saitama Signature",
-   "grade": "PSA 10",
-   "price": "$4,491.90",
-   "url": "https://www.ebay.com/itm/366912101149",
-   "at": 1798600936
   }
  ]
 }
