@@ -1,6 +1,14 @@
 {
- "updated": 1798796050,
+ "updated": 1798798090,
  "items": [
+  {
+   "id": "407469870964",
+   "name": "Makima Csm Signature",
+   "grade": "PSA 10",
+   "price": "$2,945.25",
+   "url": "https://www.ebay.com/itm/407469870964",
+   "at": 1798798090
+  },
   {
    "id": "920315090792",
    "name": "Makima Csm Signature",
@@ -312,14 +320,6 @@
    "price": "$80.99",
    "url": "https://www.ebay.com/itm/237284968191",
    "at": 1798569134
-  },
-  {
-   "id": "407464138862",
-   "name": "Rem",
-   "grade": "Raw",
-   "price": "$1,753.95",
-   "url": "https://www.ebay.com/itm/407464138862",
-   "at": 1798556535
   }
  ]
 }
