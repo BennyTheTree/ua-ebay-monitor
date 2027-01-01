@@ -1,6 +1,22 @@
 {
- "updated": 1798798090,
+ "updated": 1798803736,
  "items": [
+  {
+   "id": "366913818193",
+   "name": "Asuna",
+   "grade": "BGS 9.5",
+   "price": "$2,499.99",
+   "url": "https://www.ebay.com/itm/366913818193",
+   "at": 1798803736
+  },
+  {
+   "id": "366913817298",
+   "name": "Kirito",
+   "grade": "BGS 9.5",
+   "price": "$1,799.99",
+   "url": "https://www.ebay.com/itm/366913817298",
+   "at": 1798803736
+  },
   {
    "id": "407469870964",
    "name": "Makima Csm Signature",
@@ -304,22 +320,6 @@
    "price": "$2,115.90",
    "url": "https://www.ebay.com/itm/138038881010",
    "at": 1798592420
-  },
-  {
-   "id": "287823961775",
-   "name": "Mikasa Ackerman Autograph",
-   "grade": "Raw",
-   "price": "$475",
-   "url": "https://www.ebay.com/itm/287823961775",
-   "at": 1798588467
-  },
-  {
-   "id": "237284968191",
-   "name": "Grass Wonder",
-   "grade": "Raw",
-   "price": "$80.99",
-   "url": "https://www.ebay.com/itm/237284968191",
-   "at": 1798569134
   }
  ]
 }
