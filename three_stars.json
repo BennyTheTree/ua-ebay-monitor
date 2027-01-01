@@ -1,6 +1,14 @@
 {
- "updated": 1798810090,
+ "updated": 1798828932,
  "items": [
+  {
+   "id": "366913865246",
+   "name": "Roy Mustang Signature",
+   "grade": "BGS 9.5",
+   "price": "$2,399.99",
+   "url": "https://www.ebay.com/itm/366913865246",
+   "at": 1798828932
+  },
   {
    "id": "960375135803",
    "name": "Rukia Kuchiki",
@@ -312,14 +320,6 @@
    "price": "$4,491.90",
    "url": "https://www.ebay.com/itm/366912101149",
    "at": 1798600936
-  },
-  {
-   "id": "801097694960",
-   "name": "Cha Hae-in Signed",
-   "grade": "Raw",
-   "price": "$1,900",
-   "url": "https://www.ebay.com/itm/801097694960",
-   "at": 1798596373
   }
  ]
 }
