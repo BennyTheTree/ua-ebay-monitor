@@ -1,6 +1,14 @@
 {
- "updated": 1798758251,
+ "updated": 1798765337,
  "items": [
+  {
+   "id": "138042910468",
+   "name": "Lala Satalin Deviluke",
+   "grade": "Raw",
+   "price": "$353.81",
+   "url": "https://www.ebay.com/itm/138042910468",
+   "at": 1798765337
+  },
   {
    "id": "900213490812",
    "name": "Uryu Ishida",
@@ -312,14 +320,6 @@
    "price": "$3,250",
    "url": "https://www.ebay.com/itm/960362434257",
    "at": 1798521617
-  },
-  {
-   "id": "138036288206",
-   "name": "Makima Signature",
-   "grade": "Raw",
-   "price": "$930.20",
-   "url": "https://www.ebay.com/itm/138036288206",
-   "at": 1798506134
   }
  ]
 }
