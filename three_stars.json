@@ -1,6 +1,54 @@
 {
- "updated": 1798868049,
+ "updated": 1798888214,
  "items": [
+  {
+   "id": "206806268900",
+   "name": "Macross Sheryl Nome Signature",
+   "grade": "PSA 10",
+   "price": "$2,395.99",
+   "url": "https://www.ebay.com/itm/206806268900",
+   "at": 1798888214
+  },
+  {
+   "id": "206806268791",
+   "name": "Akuma Homura Sign",
+   "grade": "PSA 10",
+   "price": "$1,982.99",
+   "url": "https://www.ebay.com/itm/206806268791",
+   "at": 1798888214
+  },
+  {
+   "id": "206806268800",
+   "name": "Sylphiette Sign",
+   "grade": "PSA 10",
+   "price": "$2,162.99",
+   "url": "https://www.ebay.com/itm/206806268800",
+   "at": 1798888214
+  },
+  {
+   "id": "206806268617",
+   "name": "Sign",
+   "grade": "PSA 10",
+   "price": "$2,985.99",
+   "url": "https://www.ebay.com/itm/206806268617",
+   "at": 1798888214
+  },
+  {
+   "id": "206806268695",
+   "name": "Snubbull Rock Kiyoshi Seichi Sign",
+   "grade": "PSA 10",
+   "price": "$3,241.99",
+   "url": "https://www.ebay.com/itm/206806268695",
+   "at": 1798888214
+  },
+  {
+   "id": "206806268514",
+   "name": "Yoko Littner",
+   "grade": "PSA 10",
+   "price": "$1,877.99",
+   "url": "https://www.ebay.com/itm/206806268514",
+   "at": 1798888214
+  },
   {
    "id": "920318462790",
    "name": "Saitama Opm Signature",
@@ -272,54 +320,6 @@
    "price": "$1,435",
    "url": "https://www.ebay.com/itm/920310302643",
    "at": 1798677377
-  },
-  {
-   "id": "920310047545",
-   "name": "Izuku Midoriya",
-   "grade": "Raw",
-   "price": "$4,000",
-   "url": "https://www.ebay.com/itm/920310047545",
-   "at": 1798671133
-  },
-  {
-   "id": "820544593175",
-   "name": "Rem Signed",
-   "grade": "Raw",
-   "price": "$1,499",
-   "url": "https://www.ebay.com/itm/820544593175",
-   "at": 1798655656
-  },
-  {
-   "id": "801100371733",
-   "name": "Miriela Signed",
-   "grade": "PSA 10",
-   "price": "$2,181.29",
-   "url": "https://www.ebay.com/itm/801100371733",
-   "at": 1798654573
-  },
-  {
-   "id": "820543551020",
-   "name": "BT REZ Rem Signature",
-   "grade": "PSA 10",
-   "price": "$3,393.99",
-   "url": "https://www.ebay.com/itm/820543551020",
-   "at": 1798633338
-  },
-  {
-   "id": "840261541582",
-   "name": "Magia Exedra Devil Homura",
-   "grade": "Raw",
-   "price": "$593.74",
-   "url": "https://www.ebay.com/itm/840261541582",
-   "at": 1798619534
-  },
-  {
-   "id": "840261541482",
-   "name": "Magia Exedra Ultimate Madoka",
-   "grade": "Raw",
-   "price": "$1,879.39",
-   "url": "https://www.ebay.com/itm/840261541482",
-   "at": 1798619534
   }
  ]
 }
