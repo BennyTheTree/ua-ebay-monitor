@@ -1,6 +1,78 @@
 {
- "updated": 1798888214,
+ "updated": 1798890612,
  "items": [
+  {
+   "id": "206806329615",
+   "name": "Rem",
+   "grade": "PSA 10",
+   "price": "$2,511.99",
+   "url": "https://www.ebay.com/itm/206806329615",
+   "at": 1798890612
+  },
+  {
+   "id": "206806329644",
+   "name": "Rem Blue",
+   "grade": "PSA 10",
+   "price": "$2,861.99",
+   "url": "https://www.ebay.com/itm/206806329644",
+   "at": 1798890612
+  },
+  {
+   "id": "206806329577",
+   "name": "Rimuru",
+   "grade": "PSA 10",
+   "price": "$2,349.99",
+   "url": "https://www.ebay.com/itm/206806329577",
+   "at": 1798890612
+  },
+  {
+   "id": "206806329595",
+   "name": "Roboco",
+   "grade": "PSA 10",
+   "price": "$970.99",
+   "url": "https://www.ebay.com/itm/206806329595",
+   "at": 1798890612
+  },
+  {
+   "id": "206806329596",
+   "name": "Asahi Serizawa PcSR",
+   "grade": "PSA 10",
+   "price": "$594.99",
+   "url": "https://www.ebay.com/itm/206806329596",
+   "at": 1798890612
+  },
+  {
+   "id": "206806329602",
+   "name": "Toriko",
+   "grade": "PSA 10",
+   "price": "$879.99",
+   "url": "https://www.ebay.com/itm/206806329602",
+   "at": 1798890612
+  },
+  {
+   "id": "206806329610",
+   "name": "Mikasa Ackerman",
+   "grade": "PSA 10",
+   "price": "$1,877.99",
+   "url": "https://www.ebay.com/itm/206806329610",
+   "at": 1798890612
+  },
+  {
+   "id": "206806329622",
+   "name": "Rimuru 1st Edition First Release",
+   "grade": "PSA 10",
+   "price": "$2,658.99",
+   "url": "https://www.ebay.com/itm/206806329622",
+   "at": 1798890612
+  },
+  {
+   "id": "206806329638",
+   "name": "Sheryl Nome Yellow Uniari",
+   "grade": "PSA 10",
+   "price": "$3,269.99",
+   "url": "https://www.ebay.com/itm/206806329638",
+   "at": 1798890612
+  },
   {
    "id": "206806268900",
    "name": "Macross Sheryl Nome Signature",
@@ -248,78 +320,6 @@
    "price": "$1,497",
    "url": "https://www.ebay.com/itm/920311039861",
    "at": 1798695252
-  },
-  {
-   "id": "920310861986",
-   "name": "Toriko",
-   "grade": "PSA 10",
-   "price": "$691",
-   "url": "https://www.ebay.com/itm/920310861986",
-   "at": 1798690594
-  },
-  {
-   "id": "307361634251",
-   "name": "Kgd Kingdom Signature Xin",
-   "grade": "PSA 10",
-   "price": "$1,300",
-   "url": "https://www.ebay.com/itm/307361634251",
-   "at": 1798689016
-  },
-  {
-   "id": "407467221818",
-   "name": "Kaiju NO.8",
-   "grade": "PSA 10",
-   "price": "$1,363.25",
-   "url": "https://www.ebay.com/itm/407467221818",
-   "at": 1798683972
-  },
-  {
-   "id": "860279289541",
-   "name": "Chihiro Rokuhira",
-   "grade": "PSA 10",
-   "price": "$5,729",
-   "url": "https://www.ebay.com/itm/860279289541",
-   "at": 1798683508
-  },
-  {
-   "id": "860279280841",
-   "name": "Sheryl Nome Signature Macross",
-   "grade": "PSA 10",
-   "price": "$1,690",
-   "url": "https://www.ebay.com/itm/860279280841",
-   "at": 1798683132
-  },
-  {
-   "id": "138040013460",
-   "name": "Rukia Kuchiki Signed",
-   "grade": "PSA 10",
-   "price": "$2,569",
-   "url": "https://www.ebay.com/itm/138040013460",
-   "at": 1798678817
-  },
-  {
-   "id": "138040035087",
-   "name": "Mano Sakuragi",
-   "grade": "PSA 10",
-   "price": "$190.20",
-   "url": "https://www.ebay.com/itm/138040035087",
-   "at": 1798678817
-  },
-  {
-   "id": "138040105653",
-   "name": "Eren Yeager Signature",
-   "grade": "Raw",
-   "price": "$168",
-   "url": "https://www.ebay.com/itm/138040105653",
-   "at": 1798678817
-  },
-  {
-   "id": "920310302643",
-   "name": "Kaiju NO.8",
-   "grade": "PSA 10",
-   "price": "$1,435",
-   "url": "https://www.ebay.com/itm/920310302643",
-   "at": 1798677377
   }
  ]
 }
