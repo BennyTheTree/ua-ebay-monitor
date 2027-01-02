@@ -1,6 +1,22 @@
 {
- "updated": 1798890612,
+ "updated": 1798890748,
  "items": [
+  {
+   "id": "206806329583",
+   "name": "Nezuko Kamado",
+   "grade": "BGS 9",
+   "price": "$2,686.99",
+   "url": "https://www.ebay.com/itm/206806329583",
+   "at": 1798890748
+  },
+  {
+   "id": "206806329605",
+   "name": "Kuchiki Rukia",
+   "grade": "PSA 9",
+   "price": "$2,243.99",
+   "url": "https://www.ebay.com/itm/206806329605",
+   "at": 1798890748
+  },
   {
    "id": "206806329615",
    "name": "Rem",
@@ -304,22 +320,6 @@
    "price": "$2,160.30",
    "url": "https://www.ebay.com/itm/407467992057",
    "at": 1798712773
-  },
-  {
-   "id": "920311601918",
-   "name": "Kyouka Uzen Mss Chained Soldier Signature",
-   "grade": "PSA 10",
-   "price": "$2,274",
-   "url": "https://www.ebay.com/itm/920311601918",
-   "at": 1798709655
-  },
-  {
-   "id": "920311039861",
-   "name": "Mikasa Ackerman",
-   "grade": "PSA 10",
-   "price": "$1,497",
-   "url": "https://www.ebay.com/itm/920311039861",
-   "at": 1798695252
   }
  ]
 }
